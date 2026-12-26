@@ -1,6 +1,8 @@
-export function Questions({ items, openFirst }: { items: { q: string; a: string }[]; openFirst?: boolean }) {
+import type { Question } from '@/lib/services'
+
+export function Questions({ items, openFirst }: { items: Question[]; openFirst?: boolean }) {
   return (
-    <div>
+    <div className="questions">
       {items.map(({ q, a }, i) => (
         <details className="qa" key={q} open={openFirst && i === 0}>
           <summary>{q}</summary>

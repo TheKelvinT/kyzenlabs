@@ -21,6 +21,7 @@ export const english: Notice = {
       topic: 'What you give us',
       text: [
         'When you request a quote, we receive your name, email address, phone or WhatsApp number, what you need and your project description. If you fill them in, we also receive your company, budget, launch date and how you found us.',
+        'When you book a call, we receive your name, phone number, the time that suits you and anything you add about the project.',
         "Fields marked * are required, because we can't reply properly without them. The rest are up to you.",
         "Please don't send passwords, identity card numbers, health details or other sensitive information in the form.",
       ],
@@ -95,6 +96,7 @@ export const malay: Notice = {
       topic: 'Maklumat yang anda berikan',
       text: [
         'Apabila anda meminta sebut harga, kami menerima nama, alamat e-mel, nombor telefon atau WhatsApp, keperluan anda dan penerangan projek. Jika anda mengisinya, kami juga menerima nama syarikat, bajet, tarikh pelancaran dan cara anda menemui kami.',
+        'Apabila anda menempah panggilan, kami menerima nama, nombor telefon, masa yang sesuai untuk anda dan apa-apa maklumat projek yang anda tambah.',
         'Ruangan bertanda * wajib diisi kerana kami tidak dapat membalas dengan baik tanpanya. Ruangan lain adalah pilihan anda.',
         'Sila jangan hantar kata laluan, nombor kad pengenalan, maklumat kesihatan atau maklumat sensitif lain melalui borang ini.',
       ],

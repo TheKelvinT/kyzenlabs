@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Drawing } from '@/components/drawing'
-import { QuoteCall } from '@/components/sections'
+import { TwoWays } from '@/components/sections'
 import { Shell } from '@/components/shell'
 
 export const metadata: Metadata = {
@@ -85,7 +85,7 @@ export default function About() {
         </div>
       </section>
 
-      <QuoteCall />
+      <TwoWays />
     </Shell>
   )
 }

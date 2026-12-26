@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { SERVICE_CARDS } from '@/lib/services'
+import { HOME_SERVICES, type Question, type Service } from '@/lib/services'
 import { Drawing, type DrawingName } from './drawing'
+import { Questions } from './questions'
 
 /** The first thing every visitor reads, on all three home pages. */
 export function Headline() {
@@ -19,7 +20,9 @@ const CLIENTS = [
   { name: 'Changi Airport Group', file: 'changi-airport-group.svg', ratio: 138 / 37, height: 46 },
   { name: 'Reckitt', file: 'reckitt.svg', ratio: 93 / 47.88, height: 52 },
   { name: 'National Gallery Singapore', file: 'national-gallery-singapore.svg', ratio: 310.49 / 250.87, height: 56 },
-  { name: 'Westpoint Transit', file: 'westpoint-transit.png', ratio: 362 / 36, height: 21 },
+  { name: 'Westpoint Transit', file: 'westpoint-transit.png', ratio: 362 / 36, height: 19 },
+  { name: 'Stoked Associates', file: 'stoked-associates.svg', ratio: 240 / 38, height: 24 },
+  { name: "Mokky's Pizza", file: 'mokkys-pizza.png', ratio: 567 / 140, height: 34 },
 ]
 
 export function TrustedBy() {
@@ -45,7 +48,45 @@ export function TrustedBy() {
   )
 }
 
-export function ServiceCards({ scene = 'scene-singapore' }: { scene?: DrawingName }) {
+export function Arrow() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M3 10h14M11 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  )
+}
+
+type CardsProps = {
+  services: Service[]
+  four?: boolean
+  /** Swaps the custom software picture when the page already shows it at the top. */
+  scene?: DrawingName
+}
+
+export function ServiceCards({ services, four, scene }: CardsProps) {
+  return (
+    <ul className={four ? 'cards four' : 'cards'}>
+      {services.map(({ slug, name, line, drawing }) => (
+        <li key={slug}>
+          <Link href={`/services/${slug}`}>
+            <div className="card-picture">
+              <Drawing name={scene && drawing === 'scene-singapore' ? scene : drawing} alt="" />
+            </div>
+            <div className="card-text">
+              <h3>{name}</h3>
+              <p>{line}</p>
+            </div>
+            <span className="card-arrow">
+              <Arrow />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function WhatChanges({ scene }: { scene?: DrawingName }) {
   return (
     <section className="sec sheet">
       <div className="w">
@@ -53,26 +94,54 @@ export function ServiceCards({ scene = 'scene-singapore' }: { scene?: DrawingNam
           <h2>What changes for you</h2>
           <p className="lead">Start with one. Add the next when you&rsquo;re ready, on the same data.</p>
         </div>
-        <ul className="cards">
-          {SERVICE_CARDS.map((card) => (
-            <li key={card.title}>
-              <Link href={card.href}>
-                <div className="card-picture">
-                  <Drawing name={card.drawing === 'scene' ? scene : card.drawing} alt="" />
-                </div>
-                <div className="card-text">
-                  <h3>{card.title}</h3>
-                  <p>{card.text}</p>
-                </div>
-                <span className="card-arrow" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 20 20">
-                    <path d="M3 10h14M11 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ServiceCards services={HOME_SERVICES} scene={scene} />
+        <p className="all">
+          <Link className="btn alt" href="/services">
+            View all services
+          </Link>
+        </p>
+      </div>
+    </section>
+  )
+}
+
+/** Questions on one side, a drawing on the other. */
+export function Faq({ items, drawing, alt }: { items: Question[]; drawing: DrawingName; alt: string }) {
+  return (
+    <section className="sec">
+      <div className="w faq">
+        <div>
+          <h2>Questions people ask first</h2>
+          <Questions items={items} openFirst />
+          <p>
+            <Link className="strong" href="/faq">
+              See all questions
+            </Link>
+          </p>
+        </div>
+        <Drawing name={drawing} alt={alt} />
+      </div>
+    </section>
+  )
+}
+
+/** The end of most pages: two ways to start. */
+export function TwoWays({ title = 'Ready to pull ahead?' }) {
+  return (
+    <section className="sec sheet two-ways">
+      <div className="w">
+        <div className="top">
+          <h2>{title}</h2>
+          <p className="lead">Talk it through with an engineer, or send the details and get a price in writing.</p>
+          <div className="actions">
+            <Link className="btn" href="/book-a-call">
+              Book a call
+            </Link>
+            <Link className="btn alt" href="/contact">
+              Request a quote
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -108,25 +177,6 @@ export function NotAnAgency() {
         <div className="compare">
           <Plan label="The usual route" rooms={['You', 'Sales', 'Account manager', 'Project manager', 'Engineer']} />
           <Plan label="With Kyzen Labs" rooms={['You', 'Senior engineer']} direct />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function QuoteCall({
-  title = 'Tell us what you want to fix or build',
-  text = 'The form takes about two minutes. An engineer reads it and replies to you directly.',
-}) {
-  return (
-    <section className="sec sheet">
-      <div className="w two">
-        <h2>{title}</h2>
-        <div className="stack">
-          <p className="lead">{text}</p>
-          <Link className="btn" href="/contact">
-            Request a quote
-          </Link>
         </div>
       </div>
     </section>

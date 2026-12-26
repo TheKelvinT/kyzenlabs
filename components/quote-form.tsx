@@ -1,8 +1,6 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   BUDGETS,
   budgetText,
@@ -10,31 +8,15 @@ import {
   type Currency,
   currencyForCountry,
   currencyForTimeZone,
-  dateText,
   DEFAULT_BUDGET,
   FOUND,
   LIMITS,
   NEEDS,
-  type QuoteErrors,
-  type QuoteField,
   readQuote,
-  TRAP_FIELD,
 } from '@/lib/quote'
 import { COUNTRY_ATTRIBUTE } from '@/lib/region'
-import { EMAIL } from '@/lib/site'
-
-const FIELD_ORDER: QuoteField[] = ['need', 'project', 'name', 'email', 'phone']
-
-const FAILED = `That didn't send. Your answers are still here, so try again in a minute or email us at ${EMAIL}.`
-const TOO_MANY = "You've sent a few requests already. Please wait ten minutes, then try again."
-
-function openPicker(event: React.SyntheticEvent<HTMLInputElement>) {
-  try {
-    event.currentTarget.showPicker()
-  } catch {
-    // Older browsers open it on their own, or let people type the date.
-  }
-}
+import { DateField, SendRow } from './form-parts'
+import { useEnquiry } from './use-enquiry'
 
 type Props = {
   /** Leave out to follow the visitor's country. */
@@ -43,14 +25,9 @@ type Props = {
 }
 
 export function QuoteForm({ currency: known, phoneFirst }: Props) {
-  const pathname = usePathname()
+  const { status, errors, problem, done, invalid, error, restart, form } = useEnquiry(readQuote)
   const [currency, setCurrency] = useState<Currency>(known ?? 'USD')
   const [budget, setBudget] = useState(DEFAULT_BUDGET)
-  const [launch, setLaunch] = useState('')
-  const [errors, setErrors] = useState<QuoteErrors>({})
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
-  const [problem, setProblem] = useState('')
-  const done = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (known) return
@@ -59,47 +36,6 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
       country ? currencyForCountry(country) : currencyForTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone),
     )
   }, [known])
-
-  useEffect(() => {
-    if (status === 'sent') done.current?.focus()
-  }, [status])
-
-  function showErrors(form: HTMLFormElement, found: QuoteErrors) {
-    setErrors(found)
-    const first = FIELD_ORDER.filter((field) => found[field])
-      .map((field) => form.querySelector<HTMLElement>(`[name="${field}"]`))
-      .filter((element) => element !== null)
-      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))[0]
-    first?.focus()
-  }
-
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (status === 'sending') return
-    const form = event.currentTarget
-    const data = new FormData(form)
-    const { errors: found, valid } = readQuote(data)
-    setProblem('')
-    if (!valid) return showErrors(form, found)
-
-    setErrors({})
-    setStatus('sending')
-    try {
-      const response = await fetch('/api/enquiry', { method: 'POST', body: data })
-      if (response.ok) return setStatus('sent')
-      setStatus('idle')
-      if (response.status === 422) return showErrors(form, (await response.json()).errors)
-      setProblem(response.status === 429 ? TOO_MANY : FAILED)
-    } catch {
-      setStatus('idle')
-      setProblem(FAILED)
-    }
-  }
-
-  function clearError(event: React.FormEvent<HTMLFormElement>) {
-    const { name } = event.target as HTMLInputElement
-    if (name in errors) setErrors(({ [name as QuoteField]: _, ...rest }) => rest)
-  }
 
   if (status === 'sent') {
     return (
@@ -114,8 +50,7 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
             className="btn"
             onClick={() => {
               setBudget(DEFAULT_BUDGET)
-              setLaunch('')
-              setStatus('idle')
+              restart()
             }}
           >
             Send another request
@@ -124,17 +59,6 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
       </div>
     )
   }
-
-  const invalid = (field: QuoteField) => ({
-    'aria-invalid': errors[field] ? true : undefined,
-    'aria-describedby': errors[field] ? `${field}-error` : undefined,
-  })
-  const error = (field: QuoteField) =>
-    errors[field] && (
-      <p className="error" id={`${field}-error`}>
-        {errors[field]}
-      </p>
-    )
 
   const { min, max, step } = BUDGETS[currency]
   const email = (
@@ -173,15 +97,7 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
   )
 
   return (
-    <form
-      className="form"
-      id="quote"
-      method="post"
-      action="/api/enquiry"
-      noValidate
-      onSubmit={submit}
-      onInput={clearError}
-    >
+    <form className="form" id="quote" {...form}>
       <p className="muted">Fields marked * are required.</p>
 
       <fieldset aria-describedby={errors.need ? 'need-error' : undefined}>
@@ -250,28 +166,7 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
         <label className="label" htmlFor="launch">
           Estimated launch date
         </label>
-        {/* Browsers pick their own format for date fields, so the real one sits invisibly on top of our text. */}
-        <div className="input date">
-          <span className={launch ? undefined : 'empty'} aria-hidden="true">
-            {dateText(launch) || 'dd mmm yyyy'}
-          </span>
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M1.5 3.5h15v13h-15zM1.5 7.5h15M5.5 1v4M12.5 1v4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-          <input
-            id="launch"
-            type="date"
-            name="launch"
-            value={launch}
-            onChange={(event) => setLaunch(event.target.value)}
-            onClick={openPicker}
-            onKeyDown={(event) => {
-              if (event.key !== 'Enter' && event.key !== ' ') return
-              event.preventDefault()
-              openPicker(event)
-            }}
-          />
-        </div>
+        <DateField id="launch" />
       </div>
 
       <fieldset>
@@ -320,27 +215,7 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
         </div>
       </fieldset>
 
-      <div className="trap" aria-hidden="true">
-        <label>
-          Leave this empty
-          <input type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
-      <input type="hidden" name="page" value={pathname} />
-
-      <div className="send">
-        {problem && (
-          <p className="error" role="alert">
-            {problem}
-          </p>
-        )}
-        <button type="submit" className="btn" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending…' : 'Request quote'}
-        </button>
-        <p className="muted small">
-          We only use your details to reply about this project. Read our <Link href="/privacy">privacy policy</Link>.
-        </p>
-      </div>
+      <SendRow label="Request quote" sending={status === 'sending'} problem={problem} />
     </form>
   )
 }

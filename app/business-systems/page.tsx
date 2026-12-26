@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Drawing } from '@/components/drawing'
-import { QuoteCall } from '@/components/sections'
+import { TwoWays } from '@/components/sections'
 import { Shell } from '@/components/shell'
 
 export const metadata: Metadata = {
@@ -137,7 +137,7 @@ export default function BusinessSystems() {
         </div>
       </section>
 
-      <QuoteCall />
+      <TwoWays />
     </Shell>
   )
 }

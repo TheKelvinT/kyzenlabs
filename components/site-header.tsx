@@ -8,6 +8,7 @@ import { ThemeToggle } from './theme-toggle'
 
 const PAGES = [
   { href: '/services', label: 'Services' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/about', label: 'About us' },
 ]
 
@@ -32,7 +33,7 @@ export function SiteHeader() {
   }, [menuOpen])
 
   const links = PAGES.map(({ href, label }) => (
-    <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={close}>
+    <Link key={href} href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined} onClick={close}>
       {label}
     </Link>
   ))

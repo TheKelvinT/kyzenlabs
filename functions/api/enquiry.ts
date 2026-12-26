@@ -1,5 +1,5 @@
-import { readQuote, TRAP_FIELD } from '../../lib/quote'
-import { sendQuoteToTelegram, type TelegramEnv } from '../telegram'
+import { readCall, readQuote, TRAP_FIELD } from '../../lib/quote'
+import { type Message, sendToTelegram, type TelegramEnv } from '../telegram'
 
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PER_WINDOW = 5
@@ -25,6 +25,43 @@ function fromThisSite(request: Request) {
   return URL.canParse(origin) && new URL(origin).host === new URL(request.url).host
 }
 
+function readForm(form: FormData, country: string) {
+  if (form.get('kind') === 'call') {
+    const { call, errors, valid } = readCall(form)
+    const message: Message = {
+      title: 'New call request',
+      rows: [
+        ['Name', call.name],
+        ['Phone', call.phone],
+        ['Day', call.day || 'Any day'],
+        ['Time', call.time],
+        ['Country', country],
+        ['Sent from', call.page],
+      ],
+      body: ['Wants to talk about', call.topic],
+    }
+    return { message, errors, valid }
+  }
+  const { quote, errors, valid } = readQuote(form)
+  const message: Message = {
+    title: 'New quote request',
+    rows: [
+      ['Name', quote.name],
+      ['Company', quote.company],
+      ['Phone', quote.phone],
+      ['Email', quote.email],
+      ['Needs', quote.need.join(', ')],
+      ['Budget', quote.budget],
+      ['Launch', quote.launch],
+      ['Found us via', quote.found.join(', ')],
+      ['Country', country],
+      ['Sent from', quote.page],
+    ],
+    body: ['Project', quote.project],
+  }
+  return { message, errors, valid }
+}
+
 export const onRequestPost: PagesFunction<TelegramEnv> = async ({ request, env }) => {
   if (!fromThisSite(request)) return Response.json({ error: 'forbidden' }, { status: 403 })
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) {
@@ -41,7 +78,7 @@ export const onRequestPost: PagesFunction<TelegramEnv> = async ({ request, env }
   // Tell bots it worked so they don't try again.
   if (form.get(TRAP_FIELD)) return Response.json({ ok: true })
 
-  const { quote, errors, valid } = readQuote(form)
+  const { message, errors, valid } = readForm(form, String(request.cf?.country ?? ''))
   if (!valid) return Response.json({ error: 'invalid', errors }, { status: 422 })
 
   if (tooMany(request.headers.get('cf-connecting-ip') ?? 'unknown')) {
@@ -49,10 +86,10 @@ export const onRequestPost: PagesFunction<TelegramEnv> = async ({ request, env }
   }
 
   try {
-    await sendQuoteToTelegram(env, quote, String(request.cf?.country ?? ''))
+    await sendToTelegram(env, message)
   } catch (error) {
     // The reason only. Never the token or the visitor's details.
-    console.error('Quote request not delivered:', error instanceof Error ? error.message : 'unknown error')
+    console.error('Enquiry not delivered:', error instanceof Error ? error.message : 'unknown error')
     return Response.json({ error: 'not_delivered' }, { status: 502 })
   }
   return Response.json({ ok: true })

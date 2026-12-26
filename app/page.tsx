@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Drawing, type DrawingName } from '@/components/drawing'
-import { Questions } from '@/components/questions'
-import { Headline, NotAnAgency, QuoteCall, ServiceCards, TrustedBy } from '@/components/sections'
+import { Faq, Headline, NotAnAgency, TrustedBy, TwoWays, WhatChanges } from '@/components/sections'
 import { Shell } from '@/components/shell'
+import { GENERAL_QUESTIONS } from '@/lib/services'
 import { homeLanguages } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -15,28 +15,28 @@ const FLOORS: { drawing: DrawingName; alt: string; href: string; title: string; 
   {
     drawing: 'floor-found',
     alt: 'Ground floor: a shopfront whose window is a website',
-    href: '/services#web',
+    href: '/services/websites',
     title: 'Websites and brand',
     note: 'Design, landing pages, SEO',
   },
   {
     drawing: 'floor-serve',
     alt: 'Second floor: a counter, a booking calendar and a phone taking orders by chat',
-    href: '/services#orders',
+    href: '/services/online-stores',
     title: 'Orders and bookings',
     note: 'Stores, payments, chat',
   },
   {
     drawing: 'floor-run',
     alt: 'Third floor: stock shelves, desks and a dashboard showing every branch',
-    href: '/business-systems',
+    href: '/services/erp-and-admin-tools',
     title: 'Business systems',
     note: 'ERP and custom software',
   },
   {
     drawing: 'floor-auto',
     alt: 'Top floor: a machine reading invoices while a person checks the result',
-    href: '/services#ai',
+    href: '/services/ai-automation',
     title: 'AI automation',
     note: 'Repeat work, done for you',
   },
@@ -73,29 +73,6 @@ const STEPS: { drawing: DrawingName; alt: string; title: string; text: string; g
   },
 ]
 
-const QUESTIONS = [
-  {
-    q: 'How much will it cost?',
-    a: 'It depends on the job, so we price it after we understand it. You get a written scope with a fixed price for the first stage before any work starts.',
-  },
-  {
-    q: 'How long does it take?',
-    a: 'A landing page is a matter of weeks and an ERP is a matter of months. We split bigger projects into stages so you have something useful early on.',
-  },
-  {
-    q: 'Can you work with the tools we already use?',
-    a: 'Yes, wherever those tools allow it. We check what can be connected before we suggest replacing anything.',
-  },
-  {
-    q: 'Who owns the code and the data?',
-    a: "You do. The code, hosting and data sit in accounts under your company's name, so you're free to move on whenever you like.",
-  },
-  {
-    q: "What if we don't know what we need yet?",
-    a: "That's a good time to talk. Tell us what is slow or annoying today and we'll work out the rest together.",
-  },
-]
-
 export default function Home() {
   return (
     <Shell>
@@ -110,8 +87,8 @@ export default function Home() {
               <Link className="btn" href="/contact">
                 Request a quote
               </Link>
-              <Link className="strong" href="/services">
-                See what changes for you
+              <Link className="btn alt" href="/book-a-call">
+                Book a call
               </Link>
             </div>
           </div>
@@ -124,7 +101,7 @@ export default function Home() {
                 name={floor.drawing}
                 alt={floor.alt}
                 className={`f${i}`}
-                style={{ bottom: `${i * 18.73}%` }}
+                style={{ bottom: `${i * 18.73}%`, animationDelay: `${i * 0.12}s` }}
                 eager
               />
             ))}
@@ -140,7 +117,7 @@ export default function Home() {
 
       <TrustedBy />
 
-      <ServiceCards />
+      <WhatChanges />
 
       <NotAnAgency />
 
@@ -181,14 +158,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec">
-        <div className="w two">
-          <h2>Common questions</h2>
-          <Questions items={QUESTIONS} openFirst />
-        </div>
-      </section>
+      <Faq
+        items={GENERAL_QUESTIONS}
+        drawing="scene-malaysia"
+        alt="Three shophouse outlets in front of a screen showing sales and stock for each one"
+      />
 
-      <QuoteCall />
+      <TwoWays />
     </Shell>
   )
 }

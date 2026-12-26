@@ -1,9 +1,10 @@
+import Link from 'next/link'
 import { Drawing, type DrawingName } from './drawing'
 import { QuoteForm } from './quote-form'
-import { Headline, NotAnAgency, ServiceCards, TrustedBy, WhatHappensNext } from './sections'
+import { Faq, Headline, NotAnAgency, TrustedBy, WhatChanges, WhatHappensNext } from './sections'
 import { Shell } from './shell'
 import type { Currency } from '@/lib/quote'
-import { EMAIL } from '@/lib/site'
+import { GENERAL_QUESTIONS } from '@/lib/services'
 
 export type CountryContent = {
   lang: string
@@ -31,9 +32,9 @@ export function CountryPage(content: CountryContent) {
               <a className="btn" href="#quote">
                 Request a quote
               </a>
-              <a className="strong" href={`mailto:${EMAIL}`}>
-                Contact us
-              </a>
+              <Link className="btn alt" href="/book-a-call">
+                Book a call
+              </Link>
             </div>
           </div>
           <Drawing name={content.drawing} alt={content.alt} eager />
@@ -42,7 +43,7 @@ export function CountryPage(content: CountryContent) {
 
       <TrustedBy />
 
-      <ServiceCards scene={content.drawing === 'scene-singapore' ? 'scene-malaysia' : 'scene-singapore'} />
+      <WhatChanges scene={content.drawing === 'scene-singapore' ? 'scene-malaysia' : undefined} />
 
       <NotAnAgency />
 
@@ -63,7 +64,13 @@ export function CountryPage(content: CountryContent) {
         </div>
       </section>
 
-      <section className="sec">
+      <Faq
+        items={GENERAL_QUESTIONS}
+        drawing="step-build"
+        alt="A crane lowering an orange block onto a half-built building"
+      />
+
+      <section className="sec sheet">
         <div className="w ask">
           <div className="ask-notes">
             <h2>Request a quote</h2>
@@ -71,6 +78,12 @@ export function CountryPage(content: CountryContent) {
               Get a rough price and timeline for what you want to build. The more you tell us, the closer the estimate.
             </p>
             <WhatHappensNext />
+            <p>
+              Rather talk first?{' '}
+              <Link className="strong" href="/book-a-call">
+                Book a call
+              </Link>
+            </p>
             <Drawing className="wide-only" name="step-talk" alt="Two people at a table on an empty plot" />
           </div>
           <QuoteForm currency={content.currency} phoneFirst={content.phoneFirst} />

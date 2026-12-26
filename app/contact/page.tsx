@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { Drawing } from '@/components/drawing'
 import { QuoteForm } from '@/components/quote-form'
 import { WhatHappensNext } from '@/components/sections'
@@ -23,9 +24,9 @@ export default function Contact() {
             </p>
             <WhatHappensNext />
             <div>
-              <h3>Rather just email us?</h3>
+              <h3>Rather talk first?</h3>
               <p>
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                <Link href="/book-a-call">Book a call</Link> or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </p>
             </div>
             <Drawing className="wide-only" name="step-talk" alt="Two people at a table on an empty plot" />

@@ -111,3 +111,26 @@ export function readQuote(form: FormData) {
 }
 
 export type Quote = ReturnType<typeof readQuote>['quote']
+
+export const CALL_TIMES = ['Morning', 'Afternoon', 'Evening', 'Any time']
+
+export function readCall(form: FormData) {
+  const text = (key: string, max: number) => {
+    const value = form.get(key)
+    return typeof value === 'string' ? value.trim().slice(0, max) : ''
+  }
+  const call = {
+    name: text('name', LIMITS.name),
+    phone: text('phone', LIMITS.phone),
+    day: dateText(text('day', 10)),
+    time: CALL_TIMES.find((time) => time === form.get('time')) ?? 'Any time',
+    topic: text('topic', LIMITS.project),
+    page: text('page', 60),
+  }
+
+  const errors: QuoteErrors = {}
+  if (!call.name) errors.name = ERRORS.name
+  if (call.phone.replace(/\D/g, '').length < 7) errors.phone = ERRORS.phone
+
+  return { call, errors, valid: Object.keys(errors).length === 0 }
+}
