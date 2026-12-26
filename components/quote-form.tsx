@@ -18,10 +18,11 @@ import {
   TRAP_FIELD,
 } from '@/lib/quote'
 import { COUNTRY_ATTRIBUTE } from '@/lib/region'
+import { EMAIL } from '@/lib/site'
 
 const FIELD_ORDER: QuoteField[] = ['need', 'project', 'name', 'email', 'phone']
 
-const FAILED = "That didn't send. Your answers are still here, so please try again in a minute."
+const FAILED = `That didn't send. Your answers are still here, so try again in a minute or email us at ${EMAIL}.`
 const TOO_MANY = "You've sent a few requests already. Please wait ten minutes, then try again."
 
 type Props = {
