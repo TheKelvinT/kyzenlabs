@@ -493,6 +493,10 @@ h3 {
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); }
 .crumbs [aria-current] { color: var(--ink); }
 
+/* Pointing at a card picks its building up off the paper. */
+.card-picture img { transition: transform 0.25s ease-out; }
+.cards a:is(:hover, :focus-visible) .card-picture img { transform: translateY(-8px) scale(1.04); }
+
 /* Floor plan comparison */
 
 .compare {
@@ -985,4 +989,5 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .floors img, .card-arrow { transition: none; animation: none; }
+  .cards a .card-picture img { transition: none; transform: none !important; }
 }
