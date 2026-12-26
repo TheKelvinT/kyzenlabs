@@ -1,6 +1,6 @@
 import { Drawing, type DrawingName } from './drawing'
 import { QuoteForm } from './quote-form'
-import { Headline, NotAnAgency, ServiceSchedule, WhatHappensNext } from './sections'
+import { Headline, NotAnAgency, ServiceSchedule, TrustedBy, WhatHappensNext } from './sections'
 import { Shell } from './shell'
 import type { Currency } from '@/lib/quote'
 import { EMAIL } from '@/lib/site'
@@ -39,6 +39,8 @@ export function CountryPage(content: CountryContent) {
           <Drawing name={content.drawing} alt={content.alt} eager />
         </div>
       </section>
+
+      <TrustedBy />
 
       <section className="sec sheet">
         <div className="w">

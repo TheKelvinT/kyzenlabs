@@ -11,6 +11,30 @@ export function Headline() {
   )
 }
 
+/** Width and height only hold the space. The stylesheet sets the size and turns every logo the same grey. */
+const CLIENTS = [
+  { name: 'Changi Airport Group', file: 'changi-airport-group', width: 209, height: 56 },
+  { name: 'Reckitt', file: 'reckitt', width: 109, height: 56 },
+  { name: 'National Gallery Singapore', file: 'national-gallery-singapore', width: 69, height: 56 },
+]
+
+export function TrustedBy() {
+  return (
+    <section className="trusted" aria-labelledby="trusted">
+      <div className="w">
+        <h2 id="trusted">Trusted by</h2>
+        <ul>
+          {CLIENTS.map(({ name, file, width, height }) => (
+            <li key={file}>
+              <img src={`/clients/${file}.svg`} alt={name} width={width} height={height} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 export function ServiceSchedule() {
   return (
     <ul className="schedule">

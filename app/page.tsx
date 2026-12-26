@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Drawing, type DrawingName } from '@/components/drawing'
 import { Questions } from '@/components/questions'
-import { Headline, NotAnAgency, QuoteCall, ServiceSchedule } from '@/components/sections'
+import { Headline, NotAnAgency, QuoteCall, ServiceSchedule, TrustedBy } from '@/components/sections'
 import { Shell } from '@/components/shell'
 import { homeLanguages } from '@/lib/site'
 
@@ -137,6 +137,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <TrustedBy />
 
       <section className="sec sheet">
         <div className="w">
