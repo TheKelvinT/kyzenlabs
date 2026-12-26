@@ -18,10 +18,14 @@ yarn-error.log*
 
 # env files
 .env*
+.dev.vars*
+!.dev.vars.example
 
-# vercel
-.vercel
+# cloudflare
+.wrangler
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.DS_Store

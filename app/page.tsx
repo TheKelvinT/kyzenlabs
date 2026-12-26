@@ -1,448 +1,208 @@
-'use client'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Drawing, type DrawingName } from '@/components/drawing'
+import { RegionBar } from '@/components/region-bar'
+import { NotAnAgency, QuoteCall, ServiceSchedule } from '@/components/sections'
+import { Shell } from '@/components/shell'
+import { homeLanguages } from '@/lib/site'
 
-import Link from "next/link"
-import Image from "next/image"
-import { ArrowRight, BarChart3, Globe, Layers, MessageSquare, ChevronRight, Cloud } from "lucide-react"
-import { useRef, useState } from 'react'
-import emailjs from '@emailjs/browser'
-
-import { Button } from "@/components/ui/button"
-
-export default function Home() {
-  const formRef = useRef<HTMLFormElement>(null)
-  const [isLoading, setIsLoading] = useState(false)
-  const [isSuccess, setIsSuccess] = useState(false)
-  const [error, setError] = useState('')
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-    setError('')
-    console.log(e)
-    try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!, // from EmailJS dashboard
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!, // from EmailJS dashboard
-        formRef.current!,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY! // from EmailJS dashboard
-      )
-      
-      setIsSuccess(true)
-      formRef.current?.reset()
-    } catch (error) {
-      setError('Failed to send message. Please try again.')
-      console.error(error)
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center justify-between">
-          <div className="flex items-center gap-2 font-bold">
-            <Layers className="h-6 w-6 text-primary" />
-            <span>Kyzen Labs</span>
-          </div>
-          <nav className="hidden md:flex gap-6">
-            <Link href="#services" className="text-sm font-medium transition-colors hover:text-primary">
-              Services
-            </Link>
-            <Link href="#about" className="text-sm font-medium transition-colors hover:text-primary">
-              About
-            </Link>
-            <Link href="#work" className="text-sm font-medium transition-colors hover:text-primary">
-              Our Work
-            </Link>
-            <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">
-              Contact
-            </Link>
-          </nav>
-          <Button asChild>
-            <Link href="#contact">Get Started</Link>
-          </Button>
-        </div>
-      </header>
-      <main className="flex-1">
-        <section className="relative w-full overflow-hidden py-12 md:py-24 lg:py-32 xl:py-48">
-          <div className="absolute inset-0 bg-gradient-to-br from-secondary/80 to-background z-0"></div>
-          <div className="container relative z-10 px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-              <div className="flex flex-col justify-center space-y-4">
-                <div className="space-y-2">
-                  <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                    Trusted by Industry Leaders
-                  </div>
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                    Enterprise Solutions That Deliver Impact
-                  </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    Specialized B2B digital solutions and enterprise dashboards that transform data into actionable
-                    insights.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                  <Button asChild size="lg" className="group">
-                    <Link href="#contact">
-                      Schedule a Consultation
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </Button>
-                  <Button variant="outline" size="lg">
-                    <Link href="#services">Explore Our Services</Link>
-                  </Button>
-                </div>
-              </div>
-              <div className="relative">
-                <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-br from-primary/20 to-primary/0 blur-sm"></div>
-                <Image
-                  src="/erp.png"
-                  width={550}
-                  height={309}
-                  alt="Dashboard Preview"
-                  className="relative mx-auto overflow-hidden rounded-xl object-contain shadow-xl sm:w-full lg:order-last"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="services" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/30">
-          <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                  Our Services
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight">
-                  Comprehensive Digital Solutions
-                </h2>
-                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  We create tailored solutions that drive business growth and operational efficiency.
-                </p>
-              </div>
-            </div>
-            <div className="mx-auto grid max-w-5xl gap-6 py-12 md:grid-cols-2 lg:grid-cols-3">
-              <div className="group flex flex-col gap-2 rounded-lg border bg-background p-6 shadow-md transition-all hover:shadow-xl hover:border-primary/20 hover:-translate-y-1">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                  <BarChart3 className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold">Enterprise Dashboards</h3>
-                <p className="text-muted-foreground">
-                  Custom analytics dashboards that provide real-time insights and drive informed decision-making.
-                </p>
-                <div className="mt-auto pt-4">
-                  <Link href="#contact" className="inline-flex items-center text-sm font-medium text-primary">
-                    Learn more <ChevronRight className="ml-1 h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-              <div className="group flex flex-col gap-2 rounded-lg border bg-background p-6 shadow-md transition-all hover:shadow-xl hover:border-primary/20 hover:-translate-y-1">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                  <Layers className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold">B2B Digital Solutions</h3>
-                <p className="text-muted-foreground">
-                  Streamlined digital platforms that optimize workflows and enhance collaboration between businesses.
-                </p>
-                <div className="mt-auto pt-4">
-                  <Link href="#contact" className="inline-flex items-center text-sm font-medium text-primary">
-                    Learn more <ChevronRight className="ml-1 h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-              <div className="group flex flex-col gap-2 rounded-lg border bg-background p-6 shadow-md transition-all hover:shadow-xl hover:border-primary/20 hover:-translate-y-1">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                  <Globe className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-bold">Lead Generation Websites</h3>
-                <p className="text-muted-foreground">
-                  High-converting websites designed to capture qualified leads and drive business growth.
-                </p>
-                <div className="mt-auto pt-4">
-                  <Link href="#contact" className="inline-flex items-center text-sm font-medium text-primary">
-                    Learn more <ChevronRight className="ml-1 h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="about" className="w-full py-12 md:py-24 lg:py-32">
-          <div className="container px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
-              <div className="flex flex-col justify-center space-y-4">
-                <div className="space-y-2">
-                  <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                    About Us
-                  </div>
-                  <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight">
-                    Digital Excellence, Measurable Results
-                  </h2>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                    We're a team of digital strategists, designers, and developers dedicated to creating solutions that
-                    deliver real business impact.
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-                      <ArrowRight className="h-4 w-4 text-primary" />
-                    </div>
-                    <p className="font-medium">Data-driven approach to digital solutions</p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-                      <ArrowRight className="h-4 w-4 text-primary" />
-                    </div>
-                    <p className="font-medium">Enterprise-grade security and scalability</p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
-                      <ArrowRight className="h-4 w-4 text-primary" />
-                    </div>
-                    <p className="font-medium">Dedicated support and continuous improvement</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center justify-center">
-                <div className="relative">
-                  <div className="absolute -inset-1 rounded-xl bg-gradient-to-br from-primary/30 via-primary/0 to-primary/10 blur-sm"></div>
-                  <Image
-                    src="./rentwise.png"
-                    width={600}
-                    height={338}
-                    alt="Team working on digital solutions"
-                    className="relative aspect-16/9 overflow-hidden rounded-xl object-contain object-center shadow-lg sm:w-full"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="work" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/30">
-          <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                  Our Work
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight">Success Stories</h2>
-                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  See how our solutions have transformed businesses across industries.
-                </p>
-              </div>
-            </div>
-            <div className="mx-auto grid max-w-5xl gap-8 py-12 md:grid-cols-2 lg:grid-cols-3">
-              <div className="group relative overflow-hidden rounded-lg border bg-background shadow-md transition-all hover:shadow-xl hover:-translate-y-1">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/0 opacity-0 transition-opacity group-hover:opacity-100"></div>
-                <div className="aspect-video overflow-hidden">
-                  <Image
-                    src="./erp.png"
-                    width={400}
-                    height={300}
-                    alt="Case study 1"
-                    className="object-contain transition-all group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold">Manufacturing Analytics Dashboard</h3>
-                  <p className="mt-2 text-muted-foreground">
-                    Increased operational efficiency by 35% through real-time production monitoring.
-                  </p>
-                  <div className="mt-4 flex items-center text-sm font-medium text-primary">
-                    {/* <Link href="#contact">
-                      View case study <ChevronRight className="ml-1 h-4 w-4" />
-                    </Link> */}
-                  </div>
-                </div>
-              </div>
-              <div className="group relative overflow-hidden rounded-lg border bg-background shadow-md transition-all hover:shadow-xl hover:-translate-y-1">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/0 opacity-0 transition-opacity group-hover:opacity-100"></div>
-                <div className="aspect-video overflow-hidden">
-                  <Image
-                    src="./rentwise.png"
-                    width={400}
-                    height={300}
-                    alt="Case study 2"
-                    className="object-contain transition-all group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold">B2B SaaS Platform</h3>
-                  <p className="mt-2 text-muted-foreground">
-                    Streamlined client onboarding process, reducing time-to-value by 60%.
-                  </p>
-                  <div className="mt-4 flex items-center text-sm font-medium text-primary">
-                    {/* <Link href="#contact">
-                      View case study <ChevronRight className="ml-1 h-4 w-4" />
-                    </Link> */}
-                  </div>
-                </div>
-              </div>
-              <div className="group relative overflow-hidden rounded-lg border bg-background shadow-md transition-all hover:shadow-xl hover:-translate-y-1">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/0 opacity-0 transition-opacity group-hover:opacity-100"></div>
-                <div className="aspect-video overflow-hidden">
-                  <Image
-                    src="/nota-website.png"
-                    width={400}
-                    height={300}
-                    alt="Case study 3"
-                    className="object-contain transition-all group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold">Lead Generation Website</h3>
-                  <p className="mt-2 text-muted-foreground">
-                    Increased qualified leads by 120% within the first quarter after launch.
-                  </p>
-                  <div className="mt-4 flex items-center text-sm font-medium text-primary">
-                    {/* <Link href="#contact">
-                      View case study <ChevronRight className="ml-1 h-4 w-4" />
-                    </Link> */}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32">
-          <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                  Testimonials
-                </div>
-                <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight">What Our Clients Say</h2>
-              </div>
-            </div>
-            <div className="mx-auto grid max-w-5xl gap-6 py-12 md:grid-cols-2">
-              <div className="relative flex flex-col gap-2 rounded-lg border bg-background p-6 shadow-md">
-                <div className="absolute top-0 right-0 h-20 w-20 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-[100px]"></div>
-                <div className="flex items-center gap-4">
-                  <MessageSquare className="h-6 w-6 text-primary" />
-                  <div className="flex-1 space-y-1">
-                    <p className="text-sm font-medium leading-none">Sarah Johnson</p>
-                    <p className="text-sm text-muted-foreground">CTO, TechCorp</p>
-                  </div>
-                </div>
-                <p className="text-muted-foreground">
-                  "The enterprise dashboard solution has transformed how we analyze and act on our data. The team's
-                  expertise and attention to detail exceeded our expectations."
-                </p>
-              </div>
-              <div className="relative flex flex-col gap-2 rounded-lg border bg-background p-6 shadow-md">
-                <div className="absolute top-0 right-0 h-20 w-20 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-[100px]"></div>
-                <div className="flex items-center gap-4">
-                  <MessageSquare className="h-6 w-6 text-primary" />
-                  <div className="flex-1 space-y-1">
-                    <p className="text-sm font-medium leading-none">Michael Chen</p>
-                    <p className="text-sm text-muted-foreground">Marketing Director, GrowthCo</p>
-                  </div>
-                </div>
-                <p className="text-muted-foreground">
-                  "Our lead generation website has been a game-changer for our business. The strategic approach to
-                  design and user experience has delivered remarkable results."
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="contact" className="relative w-full py-12 md:py-24 lg:py-32 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 via-background to-secondary/30 z-0"></div>
-          <div className="container relative z-10 grid items-center gap-6 px-4 md:px-6 lg:grid-cols-2 lg:gap-10">
-            <div className="space-y-2">
-              <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-                Contact Us
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight">
-                Ready to Transform Your Business?
-              </h2>
-              <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Let's discuss how our digital solutions can help you achieve your business goals.
-              </p>
-            </div>
-            <div className="relative flex flex-col gap-4 rounded-lg border bg-background p-6 shadow-lg">
-              <div className="absolute top-0 right-0 h-32 w-32 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-[100px]"></div>
-              <form ref={formRef} onSubmit={handleSubmit} className="relative flex flex-col gap-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="grid gap-2">
-                    <label className="text-sm font-medium leading-none">
-                      Name
-                    </label>
-                    <input
-                      name="user_name"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                      placeholder="Enter your name"
-                      required
-                    />
-                  </div>
-                  <div className="grid gap-2">
-                    <label className="text-sm font-medium leading-none">
-                      Email
-                    </label>
-                    <input
-                      name="user_email"
-                      type="email"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                      placeholder="Enter your email"
-                      required
-                    />
-                  </div>
-                </div>
-                <div className="grid gap-2">
-                  <label className="text-sm font-medium leading-none">
-                    Company
-                  </label>
-                  <input
-                    name="user_company"
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                    placeholder="Enter your company name"
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <label className="text-sm font-medium leading-none">
-                    Message
-                  </label>
-                  <textarea
-                    name="message"
-                    className="flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                    placeholder="Tell us about your project"
-                    required
-                  />
-                </div>
-                
-                {error && <p className="text-red-500 text-sm">{error}</p>}
-                {isSuccess && <p className="text-green-500 text-sm">Message sent successfully!</p>}
-                
-                <Button size="lg" className="w-full" disabled={isLoading}>
-                  {isLoading ? 'Sending...' : 'Submit'}
-                </Button>
-              </form>
-            </div>
-          </div>
-        </section>
-      </main>
-      <footer className="w-full border-t py-6 md:py-0 bg-secondary/20">
-        <div className="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
-          <div className="flex items-center gap-2 font-bold">
-            <Layers className="h-6 w-6 text-primary" />
-            <span>Kyzen Labs</span>
-          </div>
-          <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            © {new Date().getFullYear()} Kyzen Labs. All rights reserved.
-          </p>
-          <div className="flex gap-4">
-            <Link href="#" className="text-sm font-medium hover:text-primary transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="#" className="text-sm font-medium hover:text-primary transition-colors">
-              Terms of Service
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </div>
-  )
+export const metadata: Metadata = {
+  alternates: { canonical: '/', languages: homeLanguages },
 }
 
+/** Ground floor first. Each floor sits 18.73% of the stack's height above the last. */
+const FLOORS: { drawing: DrawingName; alt: string; href: string; title: string; note: string }[] = [
+  {
+    drawing: 'floor-found',
+    alt: 'Ground floor: a shopfront whose window is a website',
+    href: '/services#web',
+    title: 'Websites and brand',
+    note: 'Design, landing pages, SEO',
+  },
+  {
+    drawing: 'floor-serve',
+    alt: 'Second floor: a counter, a booking calendar and a phone taking orders by chat',
+    href: '/services#orders',
+    title: 'Orders and bookings',
+    note: 'Stores, payments, chat',
+  },
+  {
+    drawing: 'floor-run',
+    alt: 'Third floor: stock shelves, desks and a dashboard showing every branch',
+    href: '/business-systems',
+    title: 'Business systems',
+    note: 'ERP and custom software',
+  },
+  {
+    drawing: 'floor-auto',
+    alt: 'Top floor: a machine reading invoices while a person checks the result',
+    href: '/services#ai',
+    title: 'AI automation',
+    note: 'Repeat work, done for you',
+  },
+]
+
+const STEPS: { drawing: DrawingName; alt: string; title: string; text: string; get: string }[] = [
+  {
+    drawing: 'step-talk',
+    alt: 'Two people at a table on an empty plot',
+    title: '1. Talk',
+    text: 'You tell us what is slow, broken or missing. We ask questions until we understand how the work gets done.',
+    get: 'an honest view on whether to build at all.',
+  },
+  {
+    drawing: 'step-draw',
+    alt: 'A drawing on the ground with a dashed outline of the building above it',
+    title: '2. Draw',
+    text: 'We map the system and design the screens before anyone writes code, while changes are still cheap.',
+    get: 'the scope, price and timeline in writing.',
+  },
+  {
+    drawing: 'step-build',
+    alt: 'A crane lowering an orange block onto a half-built building',
+    title: '3. Build',
+    text: "We build in small stages and show you each one, so you can steer before it's finished.",
+    get: 'something working to try at every stage.',
+  },
+  {
+    drawing: 'step-improve',
+    alt: 'The finished building with room marked out for an extension',
+    title: '4. Improve',
+    text: "We launch, fix what real use turns up, and add the next part when you're ready for it.",
+    get: 'the code, data and accounts in your name.',
+  },
+]
+
+const QUESTIONS = [
+  {
+    q: 'How much will it cost?',
+    a: 'It depends on the job, so we price it after we understand it. You get a written scope with a fixed price for the first stage before any work starts.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'A landing page is a matter of weeks and an ERP is a matter of months. We split bigger projects into stages so you have something useful early on.',
+  },
+  {
+    q: 'Can you work with the tools we already use?',
+    a: 'Yes, wherever those tools allow it. We check what can be connected before we suggest replacing anything.',
+  },
+  {
+    q: 'Who owns the code and the data?',
+    a: "You do. The code, hosting and data sit in accounts under your company's name, so you're free to move on whenever you like.",
+  },
+  {
+    q: "What if we don't know what we need yet?",
+    a: "That's a good time to talk. Tell us what is slow or annoying today and we'll work out the rest together.",
+  },
+]
+
+export default function Home() {
+  return (
+    <Shell bar={<RegionBar />}>
+      <section className="hero">
+        <div className="w">
+          <div className="text">
+            <h1>Work directly with the engineers who build your software.</h1>
+            <p className="lead">
+              Kyzen Labs designs and builds websites, business systems and AI automation. The senior people doing the
+              work are the people you talk to, from the first call to launch and after.
+            </p>
+            <div className="actions">
+              <Link className="btn" href="/contact">
+                Request a quote
+              </Link>
+              <Link className="strong" href="/services">
+                See what we build
+              </Link>
+            </div>
+          </div>
+          <div className="floors">
+            <span className="rod" style={{ left: '1.8%' }} />
+            <span className="rod" style={{ left: '98.1%' }} />
+            {FLOORS.map((floor, i) => (
+              <Drawing
+                key={floor.drawing}
+                name={floor.drawing}
+                alt={floor.alt}
+                className={`f${i}`}
+                style={{ bottom: `${i * 18.73}%` }}
+                eager
+              />
+            ))}
+            {FLOORS.map((floor, i) => (
+              <Link key={floor.title} className={`tag t${i}`} href={floor.href} style={{ top: `${85 - i * 18.7}%` }}>
+                <b>{floor.title}</b>
+                <span>{floor.note}</span>
+              </Link>
+            )).reverse()}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sheet">
+        <div className="w">
+          <div className="top">
+            <h2>What we build</h2>
+            <p className="lead">Start with one. The next can be added later and will share the same data.</p>
+          </div>
+          <ServiceSchedule />
+        </div>
+      </section>
+
+      <NotAnAgency />
+
+      <section className="sec sheet">
+        <div className="w">
+          <h2 className="section-title">How a project runs</h2>
+          <ol className="steps">
+            {STEPS.map((step) => (
+              <li key={step.title}>
+                <Drawing name={step.drawing} alt={step.alt} />
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                <p className="get">
+                  <b>You get</b> {step.get}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec panel">
+        <div className="w two">
+          <h2>Engineers who like a difficult problem</h2>
+          <div className="stack">
+            <p className="big">
+              Show us a job that takes your team three hours and we&rsquo;ll want to know why. That curiosity is useful
+              in any industry, and it&rsquo;s the reason we do this work.
+            </p>
+            <p className="lead">
+              We work with businesses of every kind and size. A project has gone well if your working day is easier
+              afterwards.
+            </p>
+            <Link className="strong" href="/about">
+              More about us
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="w two">
+          <h2>Common questions</h2>
+          <div>
+            {QUESTIONS.map(({ q, a }, i) => (
+              <details className="qa" key={q} open={i === 0}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <QuoteCall />
+    </Shell>
+  )
+}

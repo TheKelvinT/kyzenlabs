@@ -1,0 +1,4 @@
+# Quote requests are sent to this Telegram bot. Copy to .dev.vars for local work,
+# and add both as secrets in the Cloudflare Pages project for the live site. Never commit real values.
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=

@@ -1,0 +1,84 @@
+import { Drawing, type DrawingName } from './drawing'
+import { QuoteForm } from './quote-form'
+import { NotAnAgency, ServiceSchedule, WhatHappensNext } from './sections'
+import { Shell } from './shell'
+import type { Currency } from '@/lib/quote'
+import { EMAIL } from '@/lib/site'
+
+export type CountryContent = {
+  lang: string
+  country: string
+  people: string
+  headline: string
+  drawing: DrawingName
+  alt: string
+  notes: { title: string; text: string }[]
+  currency: Currency
+  phoneFirst?: boolean
+}
+
+export function CountryPage(content: CountryContent) {
+  return (
+    <Shell lang={content.lang}>
+      <section className="page-head">
+        <div className="w">
+          <div className="text">
+            <h1>{content.headline}</h1>
+            <p className="lead">
+              We build business systems, websites and automation for {content.people} companies. You deal directly with
+              the senior engineer who builds yours.
+            </p>
+            <div className="actions">
+              <a className="btn" href="#quote">
+                Request a quote
+              </a>
+              <a className="strong" href={`mailto:${EMAIL}`}>
+                Contact us
+              </a>
+            </div>
+          </div>
+          <div>
+            <Drawing name={content.drawing} alt={content.alt} eager />
+            <p className="muted small example">Example data</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sheet">
+        <div className="w">
+          <h2 className="section-title">Built for how business runs in {content.country}</h2>
+          <ul className="local">
+            {content.notes.map((note) => (
+              <li key={note.title}>
+                <h3>{note.title}</h3>
+                <p>{note.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <NotAnAgency />
+
+      <section className="sec sheet">
+        <div className="w">
+          <h2 className="section-title">What we build</h2>
+          <ServiceSchedule />
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="w ask">
+          <div className="ask-notes">
+            <h2>Request a quote</h2>
+            <p className="lead">
+              Get a rough price and timeline for what you want to build. The more you tell us, the closer the estimate.
+            </p>
+            <WhatHappensNext />
+          </div>
+          <QuoteForm currency={content.currency} phoneFirst={content.phoneFirst} />
+        </div>
+      </section>
+    </Shell>
+  )
+}
