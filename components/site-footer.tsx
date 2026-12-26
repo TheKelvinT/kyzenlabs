@@ -41,14 +41,9 @@ export function SiteFooter() {
             <h2>Company</h2>
             <Link href="/about">About us</Link>
             <Link href="/faq">FAQ</Link>
+            <Link href="/book-a-call">Book a call</Link>
             <Link href="/contact">Request a quote</Link>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </nav>
-          <nav aria-label="Region">
-            <h2>Region</h2>
-            <Link href="/?region=global">Global</Link>
-            <Link href="/my">Malaysia</Link>
-            <Link href="/sg">Singapore</Link>
           </nav>
         </div>
       </div>

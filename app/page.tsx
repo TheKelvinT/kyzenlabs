@@ -4,10 +4,9 @@ import { Drawing, type DrawingName } from '@/components/drawing'
 import { Faq, Headline, NotAnAgency, TrustedBy, TwoWays, WhatChanges } from '@/components/sections'
 import { Shell } from '@/components/shell'
 import { GENERAL_QUESTIONS } from '@/lib/services'
-import { homeLanguages } from '@/lib/site'
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/', languages: homeLanguages },
+  alternates: { canonical: '/' },
 }
 
 /** Ground floor first. Each floor sits 18.73% of the stack's height above the last. */
@@ -81,7 +80,8 @@ export default function Home() {
           <div className="text">
             <Headline />
             <p className="lead">
-              Websites, business systems and AI automation, made by the senior engineers you talk to.
+              Websites, business systems and AI automation for companies around the world, made by the senior engineers
+              you talk to.
             </p>
             <div className="actions">
               <Link className="btn" href="/contact">
@@ -101,7 +101,7 @@ export default function Home() {
                 name={floor.drawing}
                 alt={floor.alt}
                 className={`f${i}`}
-                style={{ bottom: `${i * 18.73}%`, animationDelay: `${i * 0.12}s` }}
+                style={{ bottom: `${i * 18.73}%`, animationName: `settle, ${['none', 'lift1', 'lift2', 'lift3'][i]}`, animationDelay: `${i * 0.12}s, 1.2s` }}
                 eager
               />
             ))}
@@ -148,8 +148,8 @@ export default function Home() {
               in any industry, and it&rsquo;s the reason we do this work.
             </p>
             <p className="lead">
-              We work with businesses of every kind and size. A project has gone well if your working day is easier
-              afterwards.
+              We work with businesses of every size, in Malaysia and abroad. A project has gone well if your working day
+              is easier afterwards.
             </p>
             <Link className="strong" href="/about">
               More about us

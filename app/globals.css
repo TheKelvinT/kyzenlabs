@@ -363,17 +363,19 @@ h3 {
 
 .hero .w {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 620px;
+  /* As tall as the first screen allows, so the buttons and all four floors are in view together. */
+  --stack: min(430px, 36vw, max(320px, (100svh - 156px) * 0.552));
+  grid-template-columns: minmax(0, 1fr) calc(var(--stack) + 190px);
   gap: 20px;
   align-items: center;
-  padding: 56px 0 72px;
+  padding: 40px 0 44px;
 }
 
 .hero .text { display: grid; gap: 28px; justify-items: start; }
 
 .floors {
   position: relative;
-  width: 430px;
+  width: var(--stack);
   aspect-ratio: 754.8 / 1366.8;
 }
 
@@ -410,9 +412,12 @@ h3 {
 .tag span { font-size: 14px; color: var(--muted); }
 .tag:hover { border-color: var(--orange-deep); }
 
-/* The floors drop into place, ground floor first. */
+/* The floors drop into place, ground floor first, then the building opens and closes a little. */
 @keyframes settle { from { opacity: 0; transform: translateY(-48px); } }
-.floors img { animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+@keyframes lift1 { to { transform: translateY(-5px); } }
+@keyframes lift2 { to { transform: translateY(-10px); } }
+@keyframes lift3 { to { transform: translateY(-15px); } }
+.floors img { animation: 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards, 3.4s ease-in-out infinite alternate; }
 
 /* Pointing at a label fades the other floors. */
 .floors:has(.t0:is(:hover, :focus-visible)) img:not(.f0),
@@ -577,23 +582,6 @@ h3 {
 }
 
 .steps .get { border-top: 1px solid var(--line); padding-top: 12px; font-size: 16px; }
-
-.local {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1.5px solid var(--ink);
-  background: var(--sheet);
-}
-
-.local > li {
-  display: grid;
-  gap: 10px;
-  align-content: start;
-  padding: 28px;
-  border-left: 1px solid var(--ink);
-}
-
-.local > li:first-child { border-left: 0; }
 
 /* Questions */
 
@@ -870,7 +858,7 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
 
 .footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
   gap: 48px;
   padding: 96px 0 56px;
 }
@@ -904,8 +892,7 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
 
 @media (max-width: 1260px) {
   .w { margin: 0 clamp(20px, 4vw, 40px); }
-  .hero .w { grid-template-columns: minmax(0, 1fr) 54vw; }
-  .floors { width: 36vw; }
+  .hero .w { grid-template-columns: minmax(0, 1fr) calc(var(--stack) + 17vw); }
   .tag { width: 16vw; }
   .tag span { display: none; }
   .page-head .w:not(.ask, .single) { grid-template-columns: minmax(0, 1fr) minmax(0, 44vw); }
@@ -948,9 +935,6 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
   .steps img { margin: 0; aspect-ratio: auto; }
   .steps h3, .steps p { grid-column: 2; }
 
-  .local { grid-template-columns: minmax(0, 1fr); }
-  .local > li { padding: 22px 20px; border-left: 0; border-top: 1px solid var(--ink); }
-  .local > li:first-child { border-top: 0; }
 
   .page-head { padding: 40px 0 48px; }
   .wide-only { display: none; }
@@ -988,6 +972,6 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floors img, .card-arrow { transition: none; animation: none; }
+  .floors img, .card-arrow { transition: none; animation: none !important; }
   .cards a .card-picture img { transition: none; transform: none !important; }
 }

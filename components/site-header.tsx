@@ -18,7 +18,6 @@ export function SiteHeader() {
   const toggle = useRef<HTMLButtonElement>(null)
 
   // The country pages carry their own form, in the local currency.
-  const quoteHref = pathname === '/my' || pathname === '/sg' ? '#quote' : '/contact'
   const close = () => setMenuOpen(false)
 
   useEffect(() => {
@@ -48,12 +47,12 @@ export function SiteHeader() {
         <nav className="links" aria-label="Main">
           {links}
           <ThemeToggle />
-          <Link className="btn s" href={quoteHref}>
+          <Link className="btn s" href="/contact">
             Request a quote
           </Link>
         </nav>
         <div className="compact">
-          <Link className="btn s" href={quoteHref} onClick={close}>
+          <Link className="btn s" href="/contact" onClick={close}>
             Get a quote
           </Link>
           <button

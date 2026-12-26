@@ -252,6 +252,22 @@ export const HOME_SERVICES = SERVICES.filter(
   ({ slug }) => slug !== 'bookings-and-payments' && slug !== 'whatsapp-and-telegram',
 )
 
+/** Local rules change: check the invoicing answers with LHDN and IRAS before each update. */
+export const LOCAL_QUESTIONS: Question[] = [
+  {
+    q: 'Which ways to pay can our customers use?',
+    a: 'Cards and e-wallets almost anywhere, plus local ones such as FPX and DuitNow QR in Malaysia or PayNow in Singapore, through the payment provider that suits you.',
+  },
+  {
+    q: 'Can you connect us to e-Invoice in Malaysia?',
+    a: 'Yes. If your yearly sales are RM3 million or more, LHDN requires e-invoices through MyInvois. We can connect your system so nobody types an invoice twice.',
+  },
+  {
+    q: 'What about InvoiceNow in Singapore?',
+    a: 'IRAS is extending InvoiceNow to all GST-registered businesses by April 2031. We plan your invoicing so it is ready when your date arrives.',
+  },
+]
+
 /** Questions about working with us, for the home pages and the top of the FAQ. */
 export const GENERAL_QUESTIONS: Question[] = [
   {
@@ -261,6 +277,10 @@ export const GENERAL_QUESTIONS: Question[] = [
   {
     q: 'How long does it take?',
     a: 'A landing page is a matter of weeks and an ERP is a matter of months. We split bigger projects into stages so you have something useful early on.',
+  },
+  {
+    q: 'Do you work with companies outside Malaysia?',
+    a: 'Yes. Calls and reviews happen online, at a time that suits both of us, and we can quote in US dollars, Singapore dollars or ringgit.',
   },
   {
     q: 'Can you work with the tools we already use?',

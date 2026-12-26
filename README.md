@@ -1,12 +1,11 @@
 # Kyzen Labs website
 
 Next.js site for [kyzenlabs.com](https://www.kyzenlabs.com). It follows the visitor's light or dark setting until they pick one with the switch in the header.
-Visitors from Malaysia and Singapore open their local home page; `/?region=global` always shows the global one.
+Everyone gets the same home page. The visitor's country only sets the currency in the quote form.
 
 | Page | Address |
 | --- | --- |
 | Home | `/` |
-| Malaysia, Singapore | `/my`, `/sg` |
 | Services, and one page for each | `/services`, `/services/online-stores` and so on |
 | FAQ | `/faq` |
 | Book a call | `/book-a-call` |
@@ -55,6 +54,6 @@ Requests aren't stored anywhere else.
 - `lib/services.ts`: every service, what's included and the questions. The pages, cards, FAQ and sitemap all follow it.
 - `scripts/drawings.py`: the moving parts of the drawings, and the ones made for this site.
 - `lib/quote.ts`: the services listed in the form and the budget bands.
-- `app/my/page.tsx`, `app/sg/page.tsx`: local notes. Check the invoicing rules with LHDN and IRAS before each update.
+- `lib/services.ts`, `LOCAL_QUESTIONS`: check the invoicing rules with LHDN and IRAS before each update.
 - `app/privacy/content.tsx`: the privacy policy. Update both languages if the form, Telegram, hosting or cookies change.
 - `app/globals.css`: brand colours for light and night, at the top.

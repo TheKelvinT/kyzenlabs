@@ -12,7 +12,17 @@ INK, ORANGE = '#1E2429', '#F1552C'
 CALM = '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
 
 
-def style(css): return f'<style>{css}{CALM}</style>'
+def style(css): return f'<style>{css}{LIFE}{CALM}</style>'
+
+
+# People shift on their feet and trees lean in the wind, in every drawing.
+LIFE = ('.who,.tree{transform-box:fill-box;transform-origin:50% 100%}.who{animation:who 1.7s ease-in-out infinite alternate}.tree{animation:tree 2.8s ease-in-out infinite alternate}'
+        '@keyframes who{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) scaleY(1.03)}}@keyframes tree{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}')
+
+
+def alive(shapes):
+    """In these drawings a group with a head in it is a person, and any other group is a tree."""
+    return [f'<g class="{"who" if "<circle" in s else "tree"}" style="animation-delay:-{i * .7 % 3:.1f}s">{s}</g>' if s.startswith('<g transform=') else s for i, s in enumerate(shapes)]
 
 
 # ---------- movement for the drawings from the logo pack ----------
@@ -48,28 +58,81 @@ MOVES = {
     'scene-singapore': ([(51, 51, 'job'), (110, 123, 'drive')],
         loop('drive', '0%{opacity:0;transform:translate(-31px,-18px)}8%{opacity:1}20%{transform:translate(-31px,-18px)}80%{transform:translate(62px,36px)}92%{opacity:1}100%{opacity:0;transform:translate(62px,36px)}', 7)
         + loop('job', '50%{opacity:.35}', 2.4)),
-    'scene-malaysia': ([(44, 45, 'live'), (56, 57, 'low'), (169, 169, 'walk')],
-        loop('live', '50%{opacity:.3}', 1.8) + loop('low', '50%{opacity:.45}', 2.6)
-        + loop('walk', '0%,8%{transform:none}50%,58%{transform:translate(-52px,-30px)}100%{transform:none}', 10)),
+    # A van stops at Subang and its stock goes from Low to OK.
+    'scene-malaysia': ([(44, 45, 'live'), (56, 57, 'low'), (171, 171, 'ok'), (77, 77, 'lamp'), (116, 116, 'lamp l2'), (149, 149, 'lamp l3'), (167, 167, 'stroll'), (168, 168, 'stroll s2'), (169, 169, 'stroll s3'), (172, 172, 'van')],
+        loop('live', '50%{opacity:.3}', 1.8) + loop('low', '0%,40%{opacity:1}44%,94%{opacity:0}98%{opacity:1}', 10, 'linear') + '.ok{opacity:0}' + loop('ok', '0%,40%{opacity:0}44%,94%{opacity:1}98%{opacity:0}', 10, 'linear')
+        + '.lamp path{animation:lamp 6s linear infinite}.l2 path{animation-delay:-2s}.l3 path{animation-delay:-4s}@keyframes lamp{0%,45%{fill:#E4E7E5}50%,95%{fill:#FBDDD2}}'
+        + loop('stroll', '0%,10%{transform:none}50%,60%{transform:translate(43px,25px)}100%{transform:none}', 9) + '.s2{animation-duration:11s;animation-delay:-3s}.s3{animation-duration:8s;animation-delay:-5s}'
+        + loop('van', '0%{opacity:0;transform:translate(-216px,-125px)}5%{opacity:1}28%,52%{opacity:1;transform:none}78%{opacity:1;transform:translate(234px,135px)}83%,100%{opacity:0;transform:translate(234px,135px)}', 10)),
     'step-talk': ([], '[stroke-dasharray]{animation:march 1.6s linear infinite}' + MARCH % 24),
     'step-draw': ([], '[stroke-dasharray]{animation:march 1.4s linear infinite}' + MARCH % 22),
-    'step-build': ([(107, 107, 'rope'), (108, 113, 'load')],
-        '.rope{transform-box:fill-box;transform-origin:top}' + loop('rope', '0%,12%{transform:scaleY(.5)}50%,62%{transform:none}100%{transform:scaleY(.5)}', 6)
-        + loop('load', '0%,12%{transform:translateY(-29px)}50%,62%{transform:none}100%{transform:translateY(-29px)}', 6)),
     'step-improve': ([(61, 63, 'sway')], SWAY),
 }
 SHAPE = re.compile(r'<g\b.*?</g>|<[a-z]+\b[^>]*/>', re.S)
+
+
+def delivery(shapes):
+    # People stand closer to the shops, which leaves the front of the street for the van.
+    for i, (x, y) in {167: (-263.3, 312), 168: (-79.7, 422), 169: (107.4, 522)}.items():
+        assert f'translate({x} {y})' in shapes[i]
+        shapes[i] = shapes[i].replace(f'translate({x} {y})', f'translate({x + 17:.1f} {y - 10})')
+    van = re.search(r'<g class="drive">(.*?)</g>', (OUT / 'scene-singapore.svg').read_text(), re.S)[1]
+    shapes += [f'<path transform="translate(0 31.2)"{shapes[52][5:]}', f'<g id="van" transform="translate(-125.8 126.2) scale(.82)">{van}</g>']
+
 
 for name, (groups, css) in MOVES.items():
     for file in (OUT / f'{name}.svg', OUT / f'{name}-night.svg'):
         if not file.exists() or '<style>' in (svg := file.read_text()): continue
         head, body = re.match(r'(<svg[^>]*>)(.*)</svg>', svg, re.S).groups()
         shapes = SHAPE.findall(body)
-        assert ''.join(shapes) == body, f'{file}: unexpected markup'
+        count = len(''.join(shapes))
+        assert count == len(body), f'{file}: unexpected markup'
+        if name == 'scene-malaysia': delivery(shapes)
+        shapes = alive(shapes)
         for first, last, cls in groups:
             shapes[first] = f'<g class="{cls}">' + shapes[first]
             shapes[last] += '</g>'
         file.write_text(head + style(css) + ''.join(shapes) + '</svg>')
+
+
+def site():
+    """The half-built block, with a crane that stands beside it and lowers a piece onto the roof."""
+    for file in (OUT / 'step-build.svg', OUT / 'step-build-night.svg'):
+        svg = file.read_text()
+        if '<style>' in svg: continue
+        head, body = re.match(r'(<svg[^>]*>)(.*)</svg>', svg, re.S).groups()
+        shapes, wire = SHAPE.findall(body), '#7F8A8F' if 'night' in file.name else INK
+        r = Room.__new__(Room); r.o = []
+        X, Y, TOP, RISE = 22, 190, 290, 15
+        out = lambda d, z: (X + d * .941, Y - d * .339, z)  # a point along the arm
+        r.box(X - 13, Y - 13, 0, 26, 26, 9, r.WHITE)
+        for z in range(9, 281, 34):
+            for a, b, c in (((-8, 8), (8, 8), ORANGE), ((8, 8), (8, -8), '#C9401B')):
+                r.line([(X + a[0], Y + a[1], z), (X + b[0], Y + b[1], z + 17), (X + a[0], Y + a[1], min(z + 34, 281))], c)
+        for a, b in ((-8, 8), (8, -8), (8, 8)): r.line([(X + a, Y + b, 9), (X + a, Y + b, 281)], ORANGE, 2.6)
+        mast, r.o = r.o, []
+        r.box(X - 11, Y - 11, 281, 22, 22, 8, r.DARK)
+        x, y, _ = out(26, 0); r.box(x - 9, y - 9, 266, 18, 18, 22, r.WHITE); r.poly([(x + 9, y - 6, 272), (x + 9, y + 6, 272), (x + 9, y + 6, 284), (x + 9, y - 6, 284)], '#FBDDD2', INK, 1.2)
+        x, y, _ = out(-52, 0); r.box(x - 13, y - 13, TOP - 28, 26, 26, 28, ('#E4E7E5', '#C9CECC', '#AEB5B2'))
+        steps = [out(d, TOP + (RISE if i % 2 else 0)) for i, d in enumerate(range(-66, 215, 14))]
+        r.line([out(214, TOP), out(-66, TOP), out(-66, TOP + RISE), out(214, TOP + RISE), out(214, TOP)], ORANGE, 2.6); r.line(steps, ORANGE)
+        peak = (X, Y, 346)
+        r.line([out(-9, TOP + RISE), peak, out(9, TOP + RISE)], ORANGE, 2.6); r.line([out(-60, TOP + RISE), peak, out(150, TOP + RISE)], wire, 1.3)
+        x, y, _ = out(155, 0); a, b, z = 48, 36, 136  # where the piece lands
+        corners = [(x + i * a / 2, y + j * b / 2, z + 32) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        r.group('trolley'); r.group('shade'); r.flat([(cx, cy, z) for cx, cy, _ in corners], INK, .16); r.end()
+        r.line([out(149, TOP - 2), out(161, TOP - 2)], INK, 5)
+        r.group('rope'); r.line([(x, y, TOP - 2), (x, y, z + 62)], wire, 1.6); r.end()
+        r.group('load'); r.box(x - a / 2, y - b / 2, z, a, b, 32, r.HOT)
+        for c in corners: r.line([(x, y, z + 62), c], INK, 1.3)
+        r.end(); r.end()
+        back = '%.1fpx,%.1fpx' % ((-.941 - .339) * .866 * 42, (-.941 + .339) * .5 * 42)
+        css = ('.rope{transform-box:fill-box;transform-origin:top}' + loop('rope', '0%,24%{transform:scaleY(.522)}50%,66%{transform:none}88%,100%{transform:scaleY(.522)}', 8)
+               + loop('load', '0%,24%{transform:translateY(-43px)}50%,66%{transform:none}88%,100%{transform:translateY(-43px)}', 8)
+               + loop('shade', '0%,24%{opacity:.35}50%,66%{opacity:1}88%,100%{opacity:.35}', 8)
+               + loop('trolley', f'0%,4%{{transform:translate({back})}}24%,88%{{transform:none}}100%{{transform:translate({back})}}', 8))
+        # The old crane is shapes 20 to 51 and 98 to 113.
+        file.write_text(head + style(css) + ''.join(shapes[:20] + mast + shapes[52:98] + r.o + alive(shapes[114:])) + '</svg>')
 
 
 # ---------- extra rooms, on the same grid: x to the right, y to the left, z up ----------
@@ -112,7 +175,7 @@ class Room:
         X, Y = self.at(x, y).split()
         self.o.append(f'<g transform="translate({X} {Y})"><ellipse cx="4.6" cy="0" rx="13.8" ry="6" fill="{INK}" opacity=".14"/><path d="M-6 -28.5V0M5.1 -28.5V1.4" stroke="{INK}" stroke-width="7.4" stroke-linecap="round"/><path d="M-11 -25.3V-48.3a11 10.1 0 0 1 22.1 0V-25.3Z" fill="{body}" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="0" cy="-67.6" r="9.2" fill="#fff" stroke="{INK}" stroke-width="1.6"/><path d="M-9.2 -67.6a9.2 9.2 0 0 1 18.4 0q-9.2 -5.5 -18.4 0Z" fill="{INK}" stroke="{INK}" stroke-width="1.6"/></g>')
 
-    def save(self, name, css): (OUT / f'{name}.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-325.4 -154.8 754.8 598.8" width="754.8" height="598.8">' + style(css) + ''.join(self.o) + '</svg>')
+    def save(self, name, css): (OUT / f'{name}.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-325.4 -154.8 754.8 598.8" width="754.8" height="598.8">' + style(css) + ''.join(alive(self.o)) + '</svg>')
 
 
 def design():
@@ -199,8 +262,8 @@ def street(night):
                 n[0] += 1; on = n[0] * 7 % (5 if night else 9) == 0
                 add(f'<rect x="{x + i * dx:g}" y="{y + j * dy:g}" width="{a}" height="{b}" fill="{lit if on else glass}"/>')
     def block(x, w, h, f=L): rect(x, base - h, w, h, f); windows(x + 11, base - h + 16, int((w - 12) // 18), int((h - 30) // 23), 18, 23)
-    def tree(x, r=14): line(f'M{x} {base}V{base - r * 1.6:g}'); add(f'<ellipse cx="{x}" cy="{base - r * 2.2:g}" rx="{r}" ry="{r * 1.25:g}" fill="{G}" stroke="{ink}" stroke-width="1.6"/>')
-    def person(x, body): add(f'<g transform="translate({x} {base})"><path d="M-5 -24V-3M5 -24V-3" stroke="{dark}" stroke-width="6.4" stroke-linecap="round"/><path d="M-9.6 -22V-41a9.6 9 0 0 1 19.2 0V-22Z" fill="{body}" stroke="{ink}" stroke-width="1.6"/><circle cy="-58" r="8" fill="{face}" stroke="{ink}" stroke-width="1.6"/><path d="M-8 -58a8 8 0 0 1 16 0q-8 -5 -16 0Z" fill="{dark}" stroke="{ink}" stroke-width="1.6"/></g>')
+    def tree(x, r=14): add(f'<g class="tree" style="animation-delay:-{x * .7 % 3:.1f}s">'); line(f'M{x} {base}V{base - r * 1.6:g}'); add(f'<ellipse cx="{x}" cy="{base - r * 2.2:g}" rx="{r}" ry="{r * 1.25:g}" fill="{G}" stroke="{ink}" stroke-width="1.6"/>'); add('</g>')
+    def person(x, body): add(f'<g class="who" style="animation-delay:-{x * .7 % 3:.1f}s"><g transform="translate({x} {base})"><path d="M-5 -24V-3M5 -24V-3" stroke="{dark}" stroke-width="6.4" stroke-linecap="round"/><path d="M-9.6 -22V-41a9.6 9 0 0 1 19.2 0V-22Z" fill="{body}" stroke="{ink}" stroke-width="1.6"/><circle cy="-58" r="8" fill="{face}" stroke="{ink}" stroke-width="1.6"/><path d="M-8 -58a8 8 0 0 1 16 0q-8 -5 -16 0Z" fill="{dark}" stroke="{ink}" stroke-width="1.6"/></g></g>')
 
     for x, w, h in ((24, 84, 150), (120, 66, 212), (412, 84, 176), (742, 102, 236), (858, 66, 158), (1010, 84, 196), (1496, 66, 170), (1576, 102, 224), (1980, 84, 188), (2078, 66, 140), (2290, 84, 176)): block(x, w, h)
     # the shopfront whose window is a website
@@ -236,4 +299,4 @@ def street(night):
     (OUT / f'street{"-night" if night else ""}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 332" width="2400" height="332">{style(css)}{"".join(o)}</svg>')
 
 
-design(); booking(); chat(); street(False); street(True)
+site(); design(); booking(); chat(); street(False); street(True)

@@ -29,7 +29,7 @@ export function TrustedBy() {
   return (
     <section className="trusted" aria-labelledby="trusted">
       <div className="w">
-        <h2 id="trusted">Trusted by</h2>
+        <h2 id="trusted">Trusted by global brands and growing businesses</h2>
         <ul>
           {CLIENTS.map(({ name, file, ratio, height }) => (
             <li key={file}>
@@ -56,21 +56,14 @@ export function Arrow() {
   )
 }
 
-type CardsProps = {
-  services: Service[]
-  four?: boolean
-  /** Swaps the custom software picture when the page already shows it at the top. */
-  scene?: DrawingName
-}
-
-export function ServiceCards({ services, four, scene }: CardsProps) {
+export function ServiceCards({ services, four }: { services: Service[]; four?: boolean }) {
   return (
     <ul className={four ? 'cards four' : 'cards'}>
       {services.map(({ slug, name, line, drawing }) => (
         <li key={slug}>
           <Link href={`/services/${slug}`}>
             <div className="card-picture">
-              <Drawing name={scene && drawing === 'scene-singapore' ? scene : drawing} alt="" />
+              <Drawing name={drawing} alt="" />
             </div>
             <div className="card-text">
               <h3>{name}</h3>
@@ -86,7 +79,7 @@ export function ServiceCards({ services, four, scene }: CardsProps) {
   )
 }
 
-export function WhatChanges({ scene }: { scene?: DrawingName }) {
+export function WhatChanges() {
   return (
     <section className="sec sheet">
       <div className="w">
@@ -94,7 +87,7 @@ export function WhatChanges({ scene }: { scene?: DrawingName }) {
           <h2>What changes for you</h2>
           <p className="lead">Start with one. Add the next when you&rsquo;re ready, on the same data.</p>
         </div>
-        <ServiceCards services={HOME_SERVICES} scene={scene} />
+        <ServiceCards services={HOME_SERVICES} />
         <p className="all">
           <Link className="btn alt" href="/services">
             View all services

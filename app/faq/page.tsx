@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Questions } from '@/components/questions'
 import { TwoWays } from '@/components/sections'
 import { Shell } from '@/components/shell'
-import { GENERAL_QUESTIONS, SERVICES } from '@/lib/services'
+import { GENERAL_QUESTIONS, LOCAL_QUESTIONS, SERVICES } from '@/lib/services'
 
 export const metadata: Metadata = {
   title: 'FAQ',
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 const GROUPS = [
   { id: 'working-with-us', name: 'Working with us', questions: GENERAL_QUESTIONS },
   ...SERVICES.map(({ slug, name, questions }) => ({ id: slug, name, questions })),
+  { id: 'local-rules', name: 'Local payments and tax', questions: LOCAL_QUESTIONS },
 ]
 
 export default function Faqs() {

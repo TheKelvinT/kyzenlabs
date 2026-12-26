@@ -1,22 +1,16 @@
 import { COUNTRY_ATTRIBUTE } from '../lib/region'
 
-const LOCAL_HOME: Record<string, string> = { MY: '/my', SG: '/sg' }
-
 /**
- * Opens the local home page for visitors from Malaysia and Singapore, and writes the country into every page.
- * `/?region=global` always shows the global page. public/_routes.json decides which addresses run this.
+ * Writes the visitor's country into every page, so the quote form can start in their currency.
+ * public/_routes.json decides which addresses run this.
  */
 export const onRequest: PagesFunction = async ({ request, next }) => {
-  const country = request.cf?.country
-  const url = new URL(request.url)
-  const localHome = typeof country === 'string' && LOCAL_HOME[country]
-  if (localHome && url.pathname === '/' && !url.searchParams.has('region')) {
-    return new Response(null, {
-      status: 302,
-      headers: { location: localHome + url.search, 'cache-control': 'private, no-store' },
-    })
+  // The separate Malaysia and Singapore home pages are gone.
+  if (['/my', '/sg'].includes(new URL(request.url).pathname)) {
+    return new Response(null, { status: 301, headers: { location: '/' } })
   }
 
+  const country = request.cf?.country
   const file = await next()
   if (typeof country !== 'string' || !file.headers.get('content-type')?.includes('text/html')) return file
 

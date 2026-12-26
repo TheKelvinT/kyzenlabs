@@ -18,24 +18,17 @@ import { COUNTRY_ATTRIBUTE } from '@/lib/region'
 import { DateField, SendRow } from './form-parts'
 import { useEnquiry } from './use-enquiry'
 
-type Props = {
-  /** Leave out to follow the visitor's country. */
-  currency?: Currency
-  phoneFirst?: boolean
-}
-
-export function QuoteForm({ currency: known, phoneFirst }: Props) {
+export function QuoteForm() {
   const { status, errors, problem, done, invalid, error, restart, form } = useEnquiry(readQuote)
-  const [currency, setCurrency] = useState<Currency>(known ?? 'USD')
+  const [currency, setCurrency] = useState<Currency>('USD')
   const [budget, setBudget] = useState(DEFAULT_BUDGET)
 
   useEffect(() => {
-    if (known) return
     const country = document.documentElement.getAttribute(COUNTRY_ATTRIBUTE)
     setCurrency(
       country ? currencyForCountry(country) : currencyForTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone),
     )
-  }, [known])
+  }, [])
 
   if (status === 'sent') {
     return (
@@ -199,7 +192,8 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
               />
             </label>
           </div>
-          {phoneFirst ? [phone, email] : [email, phone]}
+          {email}
+          {phone}
         </div>
       </fieldset>
 
