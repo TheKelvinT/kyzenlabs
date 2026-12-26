@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "preview": "next build && wrangler pages dev out --compatibility-date=2026-12-01",
-    "typecheck": "tsc --noEmit && tsc -p functions"
+    "typecheck": "tsc --noEmit && tsc -p functions",
+    "test": "node --test lib/quote.test.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Drawing, type DrawingName } from '@/components/drawing'
+import { Questions } from '@/components/questions'
 import { NotAnAgency, QuoteCall, ServiceSchedule } from '@/components/sections'
 import { Shell } from '@/components/shell'
 import { homeLanguages } from '@/lib/site'
@@ -111,7 +112,7 @@ export default function Home() {
                 Request a quote
               </Link>
               <Link className="strong" href="/services">
-                See what we build
+                See what we can change for you
               </Link>
             </div>
           </div>
@@ -141,7 +142,7 @@ export default function Home() {
       <section className="sec sheet">
         <div className="w">
           <div className="top">
-            <h2>What we build</h2>
+            <h2>What changes for you</h2>
             <p className="lead">Start with one. The next can be added later and will share the same data.</p>
           </div>
           <ServiceSchedule />
@@ -190,14 +191,7 @@ export default function Home() {
       <section className="sec">
         <div className="w two">
           <h2>Common questions</h2>
-          <div>
-            {QUESTIONS.map(({ q, a }, i) => (
-              <details className="qa" key={q} open={i === 0}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
+          <Questions items={QUESTIONS} openFirst />
         </div>
       </section>
 

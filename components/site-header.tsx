@@ -7,7 +7,7 @@ import { Logo } from './logo'
 import { ThemeToggle } from './theme-toggle'
 
 const PAGES = [
-  { href: '/services', label: 'What we build' },
+  { href: '/services', label: 'Services' },
   { href: '/about', label: 'About us' },
 ]
 

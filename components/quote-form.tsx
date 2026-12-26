@@ -5,10 +5,13 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import {
   BUDGETS,
+  budgetText,
   CURRENCY_NAMES,
   type Currency,
   currencyForCountry,
   currencyForTimeZone,
+  dateText,
+  DEFAULT_BUDGET,
   FOUND,
   LIMITS,
   NEEDS,
@@ -25,6 +28,14 @@ const FIELD_ORDER: QuoteField[] = ['need', 'project', 'name', 'email', 'phone']
 const FAILED = `That didn't send. Your answers are still here, so try again in a minute or email us at ${EMAIL}.`
 const TOO_MANY = "You've sent a few requests already. Please wait ten minutes, then try again."
 
+function openPicker(event: React.SyntheticEvent<HTMLInputElement>) {
+  try {
+    event.currentTarget.showPicker()
+  } catch {
+    // Older browsers open it on their own, or let people type the date.
+  }
+}
+
 type Props = {
   /** Leave out to follow the visitor's country. */
   currency?: Currency
@@ -34,7 +45,8 @@ type Props = {
 export function QuoteForm({ currency: known, phoneFirst }: Props) {
   const pathname = usePathname()
   const [currency, setCurrency] = useState<Currency>(known ?? 'USD')
-  const [budget, setBudget] = useState(1)
+  const [budget, setBudget] = useState(DEFAULT_BUDGET)
+  const [launch, setLaunch] = useState('')
   const [errors, setErrors] = useState<QuoteErrors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
   const [problem, setProblem] = useState('')
@@ -101,7 +113,8 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
             type="button"
             className="btn"
             onClick={() => {
-              setBudget(1)
+              setBudget(DEFAULT_BUDGET)
+              setLaunch('')
               setStatus('idle')
             }}
           >
@@ -123,7 +136,7 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
       </p>
     )
 
-  const bands = BUDGETS[currency]
+  const { min, max, step } = BUDGETS[currency]
   const email = (
     <div key="email">
       <label className="field">
@@ -214,22 +227,22 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
           </label>
           <span className="muted">{CURRENCY_NAMES[currency]}</span>
         </div>
-        <output htmlFor="budget">{bands[budget]}</output>
+        <output htmlFor="budget">{budgetText(currency, budget)}</output>
         <input type="hidden" name="currency" value={currency} />
         <input
           id="budget"
           type="range"
           name="budget"
-          min={0}
-          max={4}
-          step={1}
+          min={min}
+          max={max}
+          step={step}
           value={budget}
           onChange={(event) => setBudget(Number(event.target.value))}
-          aria-valuetext={bands[budget]}
+          aria-valuetext={budgetText(currency, budget)}
         />
         <div className="row muted small" aria-hidden="true">
-          <span>{bands[0]}</span>
-          <span>{bands[4]}</span>
+          <span>{budgetText(currency, min)}</span>
+          <span>{budgetText(currency, max)}</span>
         </div>
       </div>
 
@@ -237,7 +250,28 @@ export function QuoteForm({ currency: known, phoneFirst }: Props) {
         <label className="label" htmlFor="launch">
           Estimated launch date
         </label>
-        <input className="input" id="launch" type="date" name="launch" />
+        {/* Browsers pick their own format for date fields, so the real one sits invisibly on top of our text. */}
+        <div className="input date">
+          <span className={launch ? undefined : 'empty'} aria-hidden="true">
+            {dateText(launch) || 'dd mmm yyyy'}
+          </span>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M1.5 3.5h15v13h-15zM1.5 7.5h15M5.5 1v4M12.5 1v4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          <input
+            id="launch"
+            type="date"
+            name="launch"
+            value={launch}
+            onChange={(event) => setLaunch(event.target.value)}
+            onClick={openPicker}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return
+              event.preventDefault()
+              openPicker(event)
+            }}
+          />
+        </div>
       </div>
 
       <fieldset>

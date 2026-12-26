@@ -62,7 +62,7 @@ export function CountryPage(content: CountryContent) {
 
       <section className="sec sheet">
         <div className="w">
-          <h2 className="section-title">What we build</h2>
+          <h2 className="section-title">What changes for you</h2>
           <ServiceSchedule />
         </div>
       </section>

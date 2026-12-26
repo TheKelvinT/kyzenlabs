@@ -1,46 +1,22 @@
 import Link from 'next/link'
-import { Drawing, type DrawingName } from './drawing'
-
-const GROUPS: { drawing: DrawingName; title: string; text: string; services: string[] }[] = [
-  {
-    drawing: 'floor-found',
-    title: 'Websites and brand',
-    text: 'Get found, look the part, and turn visitors into enquiries.',
-    services: ['Landing pages', 'Branding', 'UI and UX design', 'SEO and GEO'],
-  },
-  {
-    drawing: 'floor-serve',
-    title: 'Orders and bookings',
-    text: 'Let customers order, book and pay without waiting for a reply.',
-    services: ['Online stores', 'Booking and payments', 'WhatsApp and Telegram', 'Mobile apps'],
-  },
-  {
-    drawing: 'floor-run',
-    title: 'Business systems',
-    text: 'Run every team from the same, up-to-date numbers.',
-    services: ['ERP systems', 'Admin tools', 'Custom software'],
-  },
-  {
-    drawing: 'floor-auto',
-    title: 'AI automation',
-    text: 'Hand over the copying, sorting and chasing. Your team checks the result.',
-    services: ['AI workflows', 'Document reading', 'Reports and reminders'],
-  },
-]
+import { SERVICE_GROUPS } from '@/lib/services'
+import { Drawing } from './drawing'
 
 export function ServiceSchedule() {
   return (
     <ul className="schedule">
-      {GROUPS.map((group) => (
-        <li key={group.title}>
+      {SERVICE_GROUPS.map((group) => (
+        <li key={group.id}>
           <Drawing name={group.drawing} alt="" />
           <div>
-            <h3>{group.title}</h3>
-            <p className="muted">{group.text}</p>
+            <h3>
+              <Link href={`/services#${group.id}`}>{group.outcome}</Link>
+            </h3>
+            <p className="muted">{group.name}</p>
           </div>
           <ul>
             {group.services.map((service) => (
-              <li key={service}>{service}</li>
+              <li key={service.name}>{service.name}</li>
             ))}
           </ul>
         </li>

@@ -26,10 +26,29 @@ export const CURRENCY_NAMES: Record<Currency, string> = {
   USD: 'US dollars',
 }
 
-export const BUDGETS: Record<Currency, string[]> = {
-  SGD: ['Under S$5k', 'S$5k to S$15k', 'S$15k to S$30k', 'S$30k to S$50k', 'S$50k or more'],
-  MYR: ['Under RM5k', 'RM5k to RM15k', 'RM15k to RM50k', 'RM50k to RM150k', 'RM150k or more'],
-  USD: ['Under US$5k', 'US$5k to US$15k', 'US$15k to US$30k', 'US$30k to US$50k', 'US$50k or more'],
+/** The slider's range, in thousands. Both ends are open: "under" the lowest, the highest "or more". */
+export const BUDGETS: Record<Currency, { sign: string; min: number; max: number; step: number }> = {
+  SGD: { sign: 'S$', min: 5, max: 50, step: 1 },
+  MYR: { sign: 'RM', min: 5, max: 150, step: 5 },
+  USD: { sign: 'US$', min: 5, max: 50, step: 1 },
+}
+
+export const DEFAULT_BUDGET = 10
+
+export function budgetText(currency: Currency, thousands: number) {
+  const { sign, min, max } = BUDGETS[currency]
+  if (!Number.isInteger(thousands) || thousands < min || thousands > max) return 'Not given'
+  if (thousands === min) return `Under ${sign}${min}k`
+  return thousands === max ? `${sign}${max}k or more` : `About ${sign}${thousands}k`
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/** '2027-03-05' becomes '05 Mar 2027'. Anything else becomes ''. */
+export function dateText(iso: string) {
+  const [, year, month, day] = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) ?? []
+  const name = MONTHS[Number(month) - 1]
+  return name ? `${day} ${name} ${year}` : ''
 }
 
 export function currencyForCountry(country: string): Currency {
@@ -66,14 +85,13 @@ export function readQuote(form: FormData) {
 
   const currencyText = text('currency', 3)
   const currency: Currency = currencyText in BUDGETS ? (currencyText as Currency) : 'USD'
-  const launch = text('launch', 10)
 
   const quote = {
     need: picks('need', NEEDS),
     project: text('project', LIMITS.project),
-    budget: BUDGETS[currency][Number(text('budget', 1))] ?? 'Not given',
+    budget: budgetText(currency, Number(text('budget', 3))),
     currency,
-    launch: /^\d{4}-\d{2}-\d{2}$/.test(launch) ? launch : '',
+    launch: dateText(text('launch', 10)),
     name: text('name', LIMITS.name),
     company: text('company', LIMITS.company),
     email: text('email', LIMITS.email),

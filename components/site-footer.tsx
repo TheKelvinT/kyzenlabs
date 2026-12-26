@@ -13,7 +13,7 @@ export function SiteFooter() {
             <p>Work directly with the people who build it.</p>
           </div>
           <div>
-            <b>What we build</b>
+            <b>Services</b>
             <Link href="/services#web">Websites and brand</Link>
             <Link href="/services#orders">Orders and bookings</Link>
             <Link href="/business-systems">Business systems</Link>

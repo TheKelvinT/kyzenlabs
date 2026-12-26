@@ -50,6 +50,7 @@ Requests aren't stored anywhere else.
 ## Things you may want to edit
 
 - `lib/site.ts`: company name and public email.
+- `lib/services.ts`: the outcomes, services and questions on the Services page.
 - `lib/quote.ts`: the services listed in the form and the budget bands.
 - `app/my/page.tsx`, `app/sg/page.tsx`: local notes. Check the invoicing rules with LHDN and IRAS before each update.
 - `app/privacy/content.tsx`: the privacy policy. Update both languages if the form, Telegram, hosting or cookies change.
