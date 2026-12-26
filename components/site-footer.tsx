@@ -44,7 +44,7 @@ export function SiteFooter() {
             <Link href="/faq">FAQ</Link>
             <Link href="/book-a-call">Book a call</Link>
             <Link href="/contact">Get in touch</Link>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} data-umami-event="Email click">{EMAIL}</a>
           </nav>
         </div>
       </div>

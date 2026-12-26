@@ -7,6 +7,12 @@ import { EMAIL } from '@/lib/site'
 const FAILED = `That didn't send. Your answers are still here, so try again in a minute or email us at ${EMAIL}.`
 const TOO_MANY = "You've sent a few requests already. Please wait ten minutes, then try again."
 
+declare global {
+  interface Window {
+    umami?: { track: (event: string) => void }
+  }
+}
+
 type Read = (form: FormData) => { errors: QuoteErrors; valid: boolean }
 
 /** Checking, sending and reporting back, shared by the quote form and the call form. */
@@ -40,7 +46,11 @@ export function useEnquiry(read: Read) {
     setStatus('sending')
     try {
       const response = await fetch('/api/enquiry', { method: 'POST', body: data })
-      if (response.ok) return setStatus('sent')
+      if (response.ok) {
+        // Missing when an ad blocker stops it. Only the name is sent, never the answers.
+        window.umami?.track(data.get('kind') === 'call' ? 'Call request' : 'Enquiry')
+        return setStatus('sent')
+      }
       setStatus('idle')
       if (response.status === 422) return showErrors(form, (await response.json()).errors)
       setProblem(response.status === 429 ? TOO_MANY : FAILED)

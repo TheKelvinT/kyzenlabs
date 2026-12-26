@@ -11,7 +11,7 @@ const email = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 export const english: Notice = {
   id: 'english',
   title: 'English',
-  updated: 'Last updated 26 December 2026',
+  updated: 'Last updated 27 December 2026',
   items: [
     {
       topic: 'Who we are',
@@ -54,9 +54,10 @@ export const english: Notice = {
       ],
     },
     {
-      topic: 'Cookies',
+      topic: 'Cookies and visitor statistics',
       text: [
-        "We don't set any cookies, and we don't use analytics or advertising trackers. If you switch between light and dark mode, your browser remembers that choice on your own device.",
+        "We don't set any cookies or use advertising trackers. If you switch between light and dark mode, your browser remembers that choice on your own device.",
+        "We count visits with Umami, which we run ourselves on a rented server that may be outside Malaysia and Singapore. It records the pages you open, the site you came from, your approximate location, your browser, device and language, and whether you sent a form or clicked our WhatsApp or email link. It doesn't record what you type or store your IP address.",
       ],
     },
     {
@@ -87,7 +88,7 @@ export const malay: Notice = {
   id: 'bahasa-melayu',
   lang: 'ms',
   title: 'Bahasa Melayu',
-  updated: 'Dikemas kini pada 26 Disember 2026',
+  updated: 'Dikemas kini pada 27 Disember 2026',
   items: [
     {
       topic: 'Siapa kami',
@@ -130,9 +131,10 @@ export const malay: Notice = {
       ],
     },
     {
-      topic: 'Kuki',
+      topic: 'Kuki dan statistik pelawat',
       text: [
-        'Kami tidak menetapkan sebarang kuki dan tidak menggunakan penjejak analitik atau pengiklanan. Jika anda menukar antara mod cerah dan mod gelap, pelayar anda mengingati pilihan itu pada peranti anda sendiri.',
+        'Kami tidak menetapkan sebarang kuki atau menggunakan penjejak pengiklanan. Jika anda menukar antara mod cerah dan mod gelap, pelayar anda mengingati pilihan itu pada peranti anda sendiri.',
+        'Kami mengira lawatan menggunakan Umami, yang kami kendalikan sendiri pada pelayan sewa yang mungkin berada di luar Malaysia dan Singapura. Umami merekodkan halaman yang anda buka, laman yang membawa anda ke sini, lokasi anggaran, pelayar, peranti dan bahasa anda, serta sama ada anda menghantar borang atau mengklik pautan WhatsApp atau e-mel kami. Umami tidak merekodkan apa yang anda taip atau menyimpan alamat IP anda.',
       ],
     },
     {

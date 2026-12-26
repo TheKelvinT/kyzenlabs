@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Archivo } from 'next/font/google'
-import { SITE_URL } from '@/lib/site'
+import { ANALYTICS, SITE_URL } from '@/lib/site'
 import { themeScript } from '@/lib/theme'
 import './globals.css'
 
@@ -33,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script defer {...ANALYTICS} />
       </head>
       <body>{children}</body>
     </html>

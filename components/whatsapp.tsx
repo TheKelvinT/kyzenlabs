@@ -18,7 +18,7 @@ export function WhatsApp() {
   }, [pathname])
 
   return (
-    <a className={overHero ? 'whatsapp over-hero' : 'whatsapp'} href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
+    <a className={overHero ? 'whatsapp over-hero' : 'whatsapp'} href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" data-umami-event="WhatsApp click">
       <span className="whatsapp-icon">
         <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
           <path d="M3.2 22.8l1.5-5.2A10 10 0 1 1 8.6 21.5Z" />
