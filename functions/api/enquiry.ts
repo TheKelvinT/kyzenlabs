@@ -47,13 +47,10 @@ function readForm(form: FormData, country: string) {
     title: 'New enquiry',
     rows: [
       ['Name', quote.name],
-      ['Company', quote.company],
       ['Phone', quote.phone],
       ['Email', quote.email],
       ['Needs', quote.need.join(', ')],
       ['Budget', quote.budget],
-      ['Launch', quote.launch],
-      ['Found us via', quote.found.join(', ')],
       ['Country', country],
       ['Sent from', quote.page],
     ],

@@ -138,25 +138,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec panel">
-        <div className="w two">
-          <h2>Engineers who like a difficult problem</h2>
-          <div className="stack">
-            <p className="big">
-              Show us a job that takes your team three hours and we&rsquo;ll want to know why. That curiosity is useful
-              in any industry, and it&rsquo;s the reason we do this work.
-            </p>
-            <p className="lead">
-              We work with businesses of every size, in Malaysia and abroad. A project has gone well if your working day
-              is easier afterwards.
-            </p>
-            <Link className="strong" href="/about">
-              More about us
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <Faq
         items={GENERAL_QUESTIONS}
         drawing="scene-malaysia"

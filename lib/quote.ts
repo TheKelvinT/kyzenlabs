@@ -16,8 +16,6 @@ export const NEEDS = [
   'Not sure yet',
 ]
 
-export const FOUND = ['Search', 'Word of mouth', 'Social media', 'Other']
-
 export type Currency = 'SGD' | 'MYR' | 'USD'
 
 export const CURRENCY_NAMES: Record<Currency, string> = {
@@ -60,7 +58,7 @@ export function currencyForTimeZone(zone: string): Currency {
   return zone === 'Asia/Kuala_Lumpur' || zone === 'Asia/Kuching' ? 'MYR' : 'USD'
 }
 
-export const LIMITS = { project: 2500, name: 100, company: 120, email: 254, phone: 40 }
+export const LIMITS = { project: 2500, name: 100, email: 254, phone: 40 }
 
 /** Hidden field that people never see. Only bots fill it in. */
 export const TRAP_FIELD = 'kz_ref'
@@ -94,12 +92,9 @@ export function readQuote(form: FormData) {
     // The slider always has a value, so say when nobody chose it.
     budget: budgetText(currency, Number(text('budget', 3))) + (form.has('budget_set') ? '' : ' (slider not moved)'),
     currency,
-    launch: dateText(text('launch', 10)),
     name: text('name', LIMITS.name),
-    company: text('company', LIMITS.company),
     email: text('email', LIMITS.email),
     phone: text('phone', LIMITS.phone),
-    found: picks('found', FOUND),
     page: text('page', 60),
   }
 

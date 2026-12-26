@@ -20,7 +20,8 @@ export const english: Notice = {
     {
       topic: 'What you give us',
       text: [
-        'When you get in touch, we receive your name, the email address or phone number you give us, what you need and your message. If you fill them in, we also receive your company, budget, launch date and how you found us.',
+        'When you get in touch, we receive your name, the email address or phone number you give us, what you need and your message. We also receive the budget shown on the slider.',
+        'If you message us on WhatsApp, we receive your number, your profile name and what you write. WhatsApp handles those messages under its own privacy policy.',
         'When you book a call, we receive your name, phone number, the time that suits you and anything you add about the project.',
         "Fields marked * are required, because we can't reply properly without them. We also need either an email address or a phone number. The rest are up to you.",
         "Please don't send passwords, identity card numbers, health details or other sensitive information in the form.",
@@ -95,7 +96,8 @@ export const malay: Notice = {
     {
       topic: 'Maklumat yang anda berikan',
       text: [
-        'Apabila anda menghubungi kami melalui borang, kami menerima nama, alamat e-mel atau nombor telefon yang anda berikan, keperluan anda dan mesej anda. Jika anda mengisinya, kami juga menerima nama syarikat, bajet, tarikh pelancaran dan cara anda menemui kami.',
+        'Apabila anda menghubungi kami melalui borang, kami menerima nama, alamat e-mel atau nombor telefon yang anda berikan, keperluan anda dan mesej anda. Kami juga menerima bajet yang dipaparkan pada gelangsar.',
+        'Jika anda menghantar mesej kepada kami melalui WhatsApp, kami menerima nombor anda, nama profil anda dan kandungan mesej anda. WhatsApp mengendalikan mesej tersebut mengikut dasar privasinya sendiri.',
         'Apabila anda menempah panggilan, kami menerima nama, nombor telefon, masa yang sesuai untuk anda dan apa-apa maklumat projek yang anda tambah.',
         'Ruangan bertanda * wajib diisi kerana kami tidak dapat membalas dengan baik tanpanya. Kami juga memerlukan alamat e-mel atau nombor telefon. Ruangan lain adalah pilihan anda.',
         'Sila jangan hantar kata laluan, nombor kad pengenalan, maklumat kesihatan atau maklumat sensitif lain melalui borang ini.',

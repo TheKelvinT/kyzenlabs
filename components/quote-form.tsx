@@ -9,13 +9,12 @@ import {
   currencyForCountry,
   currencyForTimeZone,
   DEFAULT_BUDGET,
-  FOUND,
   LIMITS,
   NEEDS,
   readQuote,
 } from '@/lib/quote'
 import { COUNTRY_ATTRIBUTE } from '@/lib/region'
-import { DateField, SendRow } from './form-parts'
+import { SendRow } from './form-parts'
 import { useEnquiry } from './use-enquiry'
 
 export function QuoteForm() {
@@ -159,20 +158,13 @@ export function QuoteForm() {
         </div>
       </div>
 
-      <div>
-        <label className="label" htmlFor="launch">
-          Estimated launch date
-        </label>
-        <DateField id="launch" />
-      </div>
-
       <fieldset aria-describedby="reach-hint">
         <legend>How can we reach you?</legend>
         <p className="hint" id="reach-hint">
           Leave an email or a number, whichever you prefer.
         </p>
         <div className="fields">
-          <div>
+          <div className="full">
             <label className="field">
               Your name *
               <input
@@ -187,32 +179,8 @@ export function QuoteForm() {
             </label>
             {error('name')}
           </div>
-          <div>
-            <label className="field">
-              Company
-              <input
-                className="input"
-                type="text"
-                name="company"
-                autoComplete="organization"
-                maxLength={LIMITS.company}
-              />
-            </label>
-          </div>
           {email}
           {phone}
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>How did you find us?</legend>
-        <div className="checks">
-          {FOUND.map((source) => (
-            <label key={source}>
-              <input type="checkbox" name="found" value={source} />
-              {source}
-            </label>
-          ))}
         </div>
       </fieldset>
 

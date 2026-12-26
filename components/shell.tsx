@@ -1,5 +1,6 @@
 import { SiteFooter } from './site-footer'
 import { SiteHeader } from './site-header'
+import { WhatsApp } from './whatsapp'
 
 type Props = { children: React.ReactNode; lang?: string }
 
@@ -14,6 +15,7 @@ export function Shell({ children, lang }: Props) {
         {children}
       </main>
       <SiteFooter />
+      <WhatsApp />
     </>
   )
 }

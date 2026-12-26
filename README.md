@@ -50,7 +50,7 @@ Requests aren't stored anywhere else.
 
 ## Things you may want to edit
 
-- `lib/site.ts`: company name and public email.
+- `lib/site.ts`: company name, public email and WhatsApp number.
 - `lib/services.ts`: every service, what's included and the questions. The pages, cards, FAQ and sitemap all follow it.
 - `scripts/drawings.py`: the moving parts of the drawings, and the ones made for this site.
 - `lib/quote.ts`: the services listed in the form and the budget bands.

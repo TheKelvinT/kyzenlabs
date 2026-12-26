@@ -803,6 +803,8 @@ h3 {
   gap: 20px 24px;
 }
 
+.fields .full { grid-column: 1 / -1; }
+
 .field { display: grid; gap: 6px; font-weight: 500; }
 
 .input {
@@ -881,8 +883,53 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
 .street img { width: max(100%, 1500px); max-width: none; margin-left: 50%; transform: translateX(-50%); }
 
 .fine { background: var(--sheet); font-size: 14px; color: var(--muted); }
-.fine .w { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding: 20px 0; }
+.fine .w { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding: 20px 0; }
 .fine a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* WhatsApp: a tag like the ones on the building. The links beside the copyright stay clear of it. */
+
+.whatsapp {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  background: var(--sheet);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
+  box-shadow: 5px 5px 0 rgb(30 36 41 / 0.14);
+  text-decoration: none;
+  transition: transform 0.2s ease-out, opacity 0.2s, visibility 0.2s;
+}
+
+.whatsapp:hover { transform: translate(-2px, -2px); color: var(--ink); }
+body:has(.form) .whatsapp { display: none; }
+
+.whatsapp-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.whatsapp-icon::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--sheet);
+  border-radius: 50%;
+  background: var(--orange);
+  box-sizing: border-box;
+}
+
+.whatsapp-text { display: grid; align-content: center; padding: 0 18px 0 14px; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.whatsapp-text small { font-size: 12px; font-weight: 400; color: var(--muted); }
 
 /* Smaller screens */
 
@@ -893,6 +940,9 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
 @media (max-width: 640px) {
   .cards, .cards.four { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .ticks { grid-template-columns: minmax(0, 1fr); }
+  .whatsapp { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .whatsapp.over-hero { opacity: 0; visibility: hidden; }
+  .whatsapp-text { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 }
 
 @media (max-width: 1260px) {
@@ -998,6 +1048,6 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floors img, .card-arrow { transition: none; animation: none !important; }
+  .floors img, .card-arrow, .whatsapp { transition: none; animation: none !important; }
   .cards a .card-picture img, .cards a .card-arrow { transition: none; transform: none !important; }
 }

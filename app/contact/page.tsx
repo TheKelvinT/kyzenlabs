@@ -4,7 +4,7 @@ import { Drawing } from '@/components/drawing'
 import { QuoteForm } from '@/components/quote-form'
 import { WhatHappensNext } from '@/components/sections'
 import { Shell } from '@/components/shell'
-import { EMAIL } from '@/lib/site'
+import { EMAIL, WHATSAPP_LINK } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Get in touch',
@@ -27,7 +27,8 @@ export default function Contact() {
             <div>
               <h3>Rather talk first?</h3>
               <p>
-                <Link href="/book-a-call">Book a call</Link> or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                <Link href="/book-a-call">Book a call</Link>, <a href={WHATSAPP_LINK}>WhatsApp us</a> or email{' '}
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </p>
             </div>
             <Drawing className="wide-only" name="step-talk" alt="Two people at a table on an empty plot" />
