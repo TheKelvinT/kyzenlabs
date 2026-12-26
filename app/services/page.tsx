@@ -39,14 +39,14 @@ export default function Services() {
         <section key={group.id} id={group.id} className={i % 2 ? 'sec' : 'sec sheet'}>
           <div className="w picture">
             <div>
-              <h2>{group.outcome}</h2>
-              <p className="lead strong group-name">{group.name}</p>
+              <h2>{group.name}</h2>
+              <p className="lead group-name">{group.outcome}</p>
               <ul className="outcomes">
                 {group.services.map((service) => (
                   <li key={service.name}>
-                    <h3>{service.outcome}</h3>
+                    <h3>{service.name}</h3>
+                    <p className="strong">{service.outcome}</p>
                     <p>{service.text}</p>
-                    <p className="muted small">{service.name}</p>
                   </li>
                 ))}
               </ul>

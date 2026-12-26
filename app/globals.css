@@ -645,7 +645,7 @@ h3 {
 
 .outcomes { margin-top: 28px; border-top: 1.5px solid var(--ink); }
 .outcomes li { display: grid; gap: 6px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.outcomes p:not(.muted) { color: var(--soft); }
+.outcomes p:not(.strong) { color: var(--soft); }
 .group-questions { margin-top: 72px; }
 
 .jump { display: flex; flex-wrap: wrap; gap: 12px; }

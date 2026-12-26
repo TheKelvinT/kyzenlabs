@@ -5,7 +5,7 @@ type Service = { name: string; outcome: string; text: string }
 export type ServiceGroup = {
   id: string
   name: string
-  /** Leads everywhere: what changes for the customer. */
+  /** What changes for the customer, under the name. */
   outcome: string
   /** The problem people recognise, top of the Services page. */
   pain: string
@@ -193,42 +193,42 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   },
 ]
 
-/** The six cards on the home pages. `scene` is the country drawing that the page isn't already using at the top. */
+/** The six cards on the home pages: the service as the title, the result in one short line. `scene` is the country drawing that the page isn't already using at the top. */
 export const SERVICE_CARDS: { drawing: DrawingName | 'scene'; title: string; text: string; href: string }[] = [
   {
     drawing: 'floor-found',
-    title: 'Get more enquiries',
-    text: 'Websites and landing pages that show up on Google and give people a reason to call.',
+    title: 'Websites',
+    text: 'Get found on Google and turn visits into enquiries.',
     href: '/services#web',
   },
   {
     drawing: 'floor-design',
-    title: 'Look like the obvious choice',
-    text: 'Branding and design that make you look as good as the work you do.',
+    title: 'Branding and design',
+    text: 'Look as good as the work you do.',
     href: '/services#web',
   },
   {
     drawing: 'floor-serve',
-    title: 'Sell while you sleep',
-    text: 'Online stores, bookings, payments and chat replies that work after closing time.',
+    title: 'Online stores',
+    text: "Take orders, bookings and payments while you're closed.",
     href: '/services#orders',
   },
   {
     drawing: 'floor-run',
-    title: 'See one set of numbers',
-    text: 'ERP and admin tools, so every team works from the same figures.',
+    title: 'ERP systems',
+    text: 'Stock, sales and staff in one place, on one set of numbers.',
     href: '/business-systems',
   },
   {
     drawing: 'scene',
-    title: 'Run it your way',
-    text: 'Custom software and mobile apps, for the jobs no ready-made product handles well.',
+    title: 'Custom software',
+    text: 'Built around the way you work, on desktop and mobile.',
     href: '/services#systems',
   },
   {
     drawing: 'floor-auto',
-    title: 'Get your hours back',
-    text: 'AI that reads, sorts and files the paperwork while your team checks the result.',
+    title: 'AI automation',
+    text: 'Hand over the typing, sorting and chasing.',
     href: '/services#ai',
   },
 ]
