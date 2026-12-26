@@ -84,6 +84,7 @@ for name, (groups, css) in MOVES.items():
     for file in (OUT / f'{name}.svg', OUT / f'{name}-night.svg'):
         if not file.exists() or '<style>' in (svg := file.read_text()): continue
         head, body = re.match(r'(<svg[^>]*>)(.*)</svg>', svg, re.S).groups()
+        if name == 'step-improve': head = head.replace('-283.1 -162 600.9 524', '-283.1 -178 600.9 540').replace('height="524"', 'height="540"')  # headroom for the block
         shapes = SHAPE.findall(body)
         count = len(''.join(shapes))
         assert count == len(body), f'{file}: unexpected markup'

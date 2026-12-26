@@ -1,14 +1,15 @@
 import Link from 'next/link'
 import { SERVICES } from '@/lib/services'
 import { COMPANY, EMAIL } from '@/lib/site'
+import { DRAWINGS } from './drawing'
 import { Logo } from './logo'
 
 /** A street made of the things in the site's other drawings. The night one only downloads when it's shown. */
 function Street() {
   return (
     <div className="street" aria-hidden="true">
-      <img className="day" src="/drawings/street.svg" alt="" width={2400} height={332} loading="lazy" />
-      <img className="night" src="/drawings/street-night.svg" alt="" width={2400} height={332} loading="lazy" />
+      <img className="day" src={`/drawings/street.svg${DRAWINGS}`} alt="" width={2400} height={332} loading="lazy" />
+      <img className="night" src={`/drawings/street-night.svg${DRAWINGS}`} alt="" width={2400} height={332} loading="lazy" />
     </div>
   )
 }
