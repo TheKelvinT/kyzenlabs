@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { SERVICE_GROUPS } from '@/lib/services'
-import { Drawing } from './drawing'
+import { SERVICE_CARDS } from '@/lib/services'
+import { Drawing, type DrawingName } from './drawing'
 
 /** The first thing every visitor reads, on all three home pages. */
 export function Headline() {
@@ -11,11 +11,15 @@ export function Headline() {
   )
 }
 
-/** Width and height only hold the space. The stylesheet sets the size and turns every logo the same grey. */
+/**
+ * Each logo has its own height, so wide ones and tall ones look equally big next to each other.
+ * The stylesheet turns them all the same grey.
+ */
 const CLIENTS = [
-  { name: 'Changi Airport Group', file: 'changi-airport-group', width: 209, height: 56 },
-  { name: 'Reckitt', file: 'reckitt', width: 109, height: 56 },
-  { name: 'National Gallery Singapore', file: 'national-gallery-singapore', width: 69, height: 56 },
+  { name: 'Changi Airport Group', file: 'changi-airport-group.svg', ratio: 138 / 37, height: 46 },
+  { name: 'Reckitt', file: 'reckitt.svg', ratio: 93 / 47.88, height: 52 },
+  { name: 'National Gallery Singapore', file: 'national-gallery-singapore.svg', ratio: 310.49 / 250.87, height: 56 },
+  { name: 'Westpoint Transit', file: 'westpoint-transit.png', ratio: 362 / 36, height: 21 },
 ]
 
 export function TrustedBy() {
@@ -24,9 +28,15 @@ export function TrustedBy() {
       <div className="w">
         <h2 id="trusted">Trusted by</h2>
         <ul>
-          {CLIENTS.map(({ name, file, width, height }) => (
+          {CLIENTS.map(({ name, file, ratio, height }) => (
             <li key={file}>
-              <img src={`/clients/${file}.svg`} alt={name} width={width} height={height} />
+              <img
+                src={`/clients/${file}`}
+                alt={name}
+                width={Math.round(height * ratio)}
+                height={height}
+                style={{ '--height': `${height}px` } as React.CSSProperties}
+              />
             </li>
           ))}
         </ul>
@@ -35,26 +45,36 @@ export function TrustedBy() {
   )
 }
 
-export function ServiceSchedule() {
+export function ServiceCards({ scene = 'scene-singapore' }: { scene?: DrawingName }) {
   return (
-    <ul className="schedule">
-      {SERVICE_GROUPS.map((group) => (
-        <li key={group.id}>
-          <Drawing name={group.drawing} alt="" />
-          <div>
-            <h3>
-              <Link href={`/services#${group.id}`}>{group.outcome}</Link>
-            </h3>
-            <p className="muted">{group.name}</p>
-          </div>
-          <ul>
-            {group.services.map((service) => (
-              <li key={service.name}>{service.name}</li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ul>
+    <section className="sec sheet">
+      <div className="w">
+        <div className="top">
+          <h2>What changes for you</h2>
+          <p className="lead">Start with one. Add the next when you&rsquo;re ready, on the same data.</p>
+        </div>
+        <ul className="cards">
+          {SERVICE_CARDS.map((card) => (
+            <li key={card.title}>
+              <Link href={card.href}>
+                <div className="card-picture">
+                  <Drawing name={card.drawing === 'scene' ? scene : card.drawing} alt="" />
+                </div>
+                <div className="card-text">
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                </div>
+                <span className="card-arrow" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20">
+                    <path d="M3 10h14M11 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )
 }
 

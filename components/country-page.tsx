@@ -1,6 +1,6 @@
 import { Drawing, type DrawingName } from './drawing'
 import { QuoteForm } from './quote-form'
-import { Headline, NotAnAgency, ServiceSchedule, TrustedBy, WhatHappensNext } from './sections'
+import { Headline, NotAnAgency, ServiceCards, TrustedBy, WhatHappensNext } from './sections'
 import { Shell } from './shell'
 import type { Currency } from '@/lib/quote'
 import { EMAIL } from '@/lib/site'
@@ -42,15 +42,7 @@ export function CountryPage(content: CountryContent) {
 
       <TrustedBy />
 
-      <section className="sec sheet">
-        <div className="w">
-          <div className="top">
-            <h2>What changes for you</h2>
-            <p className="lead">Start with one. The next can be added later and will share the same data.</p>
-          </div>
-          <ServiceSchedule />
-        </div>
-      </section>
+      <ServiceCards scene={content.drawing === 'scene-singapore' ? 'scene-malaysia' : 'scene-singapore'} />
 
       <NotAnAgency />
 

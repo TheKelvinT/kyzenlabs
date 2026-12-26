@@ -7,8 +7,9 @@ export type ServiceGroup = {
   name: string
   /** Leads everywhere: what changes for the customer. */
   outcome: string
-  /** The problem people recognise, and the result they'd rather have. Top of the Services page. */
+  /** The problem people recognise, top of the Services page. */
   pain: string
+  /** The result they'd rather have. */
   want: string
   drawing: DrawingName
   alt: string
@@ -114,7 +115,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     name: 'Business systems',
     outcome: "Know what's going on without asking around.",
     pain: 'Everyone has a different number.',
-    want: 'Get one clear picture',
+    want: 'See one set of numbers',
     drawing: 'floor-run',
     alt: 'Stock shelves, desks and a dashboard showing every branch',
     services: [
@@ -155,7 +156,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     name: 'AI automation',
     outcome: "Get your team's hours back.",
     pain: 'Evenings go on typing and chasing.',
-    want: 'Get those hours back',
+    want: 'Get your hours back',
     drawing: 'floor-auto',
     alt: 'A machine reading invoices while a person checks the result',
     services: [
@@ -189,5 +190,45 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
         a: 'We agree on that before we build: what the AI can see, where it is processed and what is kept.',
       },
     ],
+  },
+]
+
+/** The six cards on the home pages. `scene` is the country drawing that the page isn't already using at the top. */
+export const SERVICE_CARDS: { drawing: DrawingName | 'scene'; title: string; text: string; href: string }[] = [
+  {
+    drawing: 'floor-found',
+    title: 'Get more enquiries',
+    text: 'Websites and landing pages that show up on Google and give people a reason to call.',
+    href: '/services#web',
+  },
+  {
+    drawing: 'floor-design',
+    title: 'Look like the obvious choice',
+    text: 'Branding and design that make you look as good as the work you do.',
+    href: '/services#web',
+  },
+  {
+    drawing: 'floor-serve',
+    title: 'Sell while you sleep',
+    text: 'Online stores, bookings, payments and chat replies that work after closing time.',
+    href: '/services#orders',
+  },
+  {
+    drawing: 'floor-run',
+    title: 'See one set of numbers',
+    text: 'ERP and admin tools, so every team works from the same figures.',
+    href: '/business-systems',
+  },
+  {
+    drawing: 'scene',
+    title: 'Run it your way',
+    text: 'Custom software and mobile apps, for the jobs no ready-made product handles well.',
+    href: '/services#systems',
+  },
+  {
+    drawing: 'floor-auto',
+    title: 'Get your hours back',
+    text: 'AI that reads, sorts and files the paperwork while your team checks the result.',
+    href: '/services#ai',
   },
 ]

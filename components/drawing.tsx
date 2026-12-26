@@ -4,6 +4,7 @@ const SIZES = {
   'floor-serve': [755, 599],
   'floor-run': [755, 599],
   'floor-auto': [755, 599],
+  'floor-design': [755, 599],
   'scene-malaysia': [1051, 764],
   'scene-singapore': [1051, 792],
   'step-talk': [601, 368],

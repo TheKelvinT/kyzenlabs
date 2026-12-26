@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Drawing, type DrawingName } from '@/components/drawing'
 import { Questions } from '@/components/questions'
-import { Headline, NotAnAgency, QuoteCall, ServiceSchedule, TrustedBy } from '@/components/sections'
+import { Headline, NotAnAgency, QuoteCall, ServiceCards, TrustedBy } from '@/components/sections'
 import { Shell } from '@/components/shell'
 import { homeLanguages } from '@/lib/site'
 
@@ -140,15 +140,7 @@ export default function Home() {
 
       <TrustedBy />
 
-      <section className="sec sheet">
-        <div className="w">
-          <div className="top">
-            <h2>What changes for you</h2>
-            <p className="lead">Start with one. The next can be added later and will share the same data.</p>
-          </div>
-          <ServiceSchedule />
-        </div>
-      </section>
+      <ServiceCards />
 
       <NotAnAgency />
 
