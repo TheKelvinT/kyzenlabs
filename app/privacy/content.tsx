@@ -29,7 +29,7 @@ export const english: Notice = {
     {
       topic: 'What we pick up automatically',
       text: [
-        'Our hosting provider works out your country from your IP address. We use it to show the right currency and to open the home page for Malaysia or Singapore. It is included with your quote request, along with the page you sent it from.',
+        'Our hosting provider works out your country from your IP address. We use it to show the right currency. It is included with your quote request, along with the page you sent it from.',
         'When you send the form, we hold your IP address in memory for a short time to stop repeated or automated requests. It is not included with your request.',
       ],
     },
@@ -104,7 +104,7 @@ export const malay: Notice = {
     {
       topic: 'Maklumat yang diterima secara automatik',
       text: [
-        'Penyedia pengehosan kami mengenal pasti negara anda daripada alamat IP anda. Kami menggunakannya untuk memaparkan mata wang yang betul dan membuka halaman utama untuk Malaysia atau Singapura. Maklumat negara ini disertakan dengan permintaan sebut harga anda, bersama halaman tempat anda menghantarnya.',
+        'Penyedia pengehosan kami mengenal pasti negara anda daripada alamat IP anda. Kami menggunakannya untuk memaparkan mata wang yang betul. Maklumat negara ini disertakan dengan permintaan sebut harga anda, bersama halaman tempat anda menghantarnya.',
         'Apabila anda menghantar borang, kami menyimpan alamat IP anda dalam memori untuk tempoh yang singkat bagi menghalang permintaan berulang atau automatik. Alamat IP tidak disertakan dengan permintaan anda.',
       ],
     },
