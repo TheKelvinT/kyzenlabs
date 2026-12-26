@@ -20,16 +20,16 @@ export const english: Notice = {
     {
       topic: 'What you give us',
       text: [
-        'When you request a quote, we receive your name, email address, phone or WhatsApp number, what you need and your project description. If you fill them in, we also receive your company, budget, launch date and how you found us.',
+        'When you get in touch, we receive your name, the email address or phone number you give us, what you need and your message. If you fill them in, we also receive your company, budget, launch date and how you found us.',
         'When you book a call, we receive your name, phone number, the time that suits you and anything you add about the project.',
-        "Fields marked * are required, because we can't reply properly without them. The rest are up to you.",
+        "Fields marked * are required, because we can't reply properly without them. We also need either an email address or a phone number. The rest are up to you.",
         "Please don't send passwords, identity card numbers, health details or other sensitive information in the form.",
       ],
     },
     {
       topic: 'What we pick up automatically',
       text: [
-        'Our hosting provider works out your country from your IP address. We use it to show the right currency. It is included with your quote request, along with the page you sent it from.',
+        'Our hosting provider works out your country from your IP address. We use it to show the right currency. It is included with your message, along with the page you sent it from.',
         'When you send the form, we hold your IP address in memory for a short time to stop repeated or automated requests. It is not included with your request.',
       ],
     },
@@ -95,16 +95,16 @@ export const malay: Notice = {
     {
       topic: 'Maklumat yang anda berikan',
       text: [
-        'Apabila anda meminta sebut harga, kami menerima nama, alamat e-mel, nombor telefon atau WhatsApp, keperluan anda dan penerangan projek. Jika anda mengisinya, kami juga menerima nama syarikat, bajet, tarikh pelancaran dan cara anda menemui kami.',
+        'Apabila anda menghubungi kami melalui borang, kami menerima nama, alamat e-mel atau nombor telefon yang anda berikan, keperluan anda dan mesej anda. Jika anda mengisinya, kami juga menerima nama syarikat, bajet, tarikh pelancaran dan cara anda menemui kami.',
         'Apabila anda menempah panggilan, kami menerima nama, nombor telefon, masa yang sesuai untuk anda dan apa-apa maklumat projek yang anda tambah.',
-        'Ruangan bertanda * wajib diisi kerana kami tidak dapat membalas dengan baik tanpanya. Ruangan lain adalah pilihan anda.',
+        'Ruangan bertanda * wajib diisi kerana kami tidak dapat membalas dengan baik tanpanya. Kami juga memerlukan alamat e-mel atau nombor telefon. Ruangan lain adalah pilihan anda.',
         'Sila jangan hantar kata laluan, nombor kad pengenalan, maklumat kesihatan atau maklumat sensitif lain melalui borang ini.',
       ],
     },
     {
       topic: 'Maklumat yang diterima secara automatik',
       text: [
-        'Penyedia pengehosan kami mengenal pasti negara anda daripada alamat IP anda. Kami menggunakannya untuk memaparkan mata wang yang betul. Maklumat negara ini disertakan dengan permintaan sebut harga anda, bersama halaman tempat anda menghantarnya.',
+        'Penyedia pengehosan kami mengenal pasti negara anda daripada alamat IP anda. Kami menggunakannya untuk memaparkan mata wang yang betul. Maklumat negara ini disertakan dengan mesej anda, bersama halaman tempat anda menghantarnya.',
         'Apabila anda menghantar borang, kami menyimpan alamat IP anda dalam memori untuk tempoh yang singkat bagi menghalang permintaan berulang atau automatik. Alamat IP tidak disertakan dengan permintaan anda.',
       ],
     },

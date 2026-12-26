@@ -52,7 +52,11 @@ export function useEnquiry(read: Read) {
 
   function onInput(event: React.FormEvent<HTMLFormElement>) {
     const { name } = event.target as HTMLInputElement
-    if (name in errors) setErrors(({ [name as QuoteField]: _, ...rest }) => rest)
+    // Either an email or a phone number will do, so filling in one settles both.
+    const settled = name === 'email' || name === 'phone' ? ['email', 'phone'] : [name]
+    if (settled.some((field) => field in errors)) {
+      setErrors((found) => Object.fromEntries(Object.entries(found).filter(([field]) => !settled.includes(field))))
+    }
   }
 
   const invalid = (field: QuoteField) => ({

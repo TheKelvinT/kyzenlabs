@@ -22,6 +22,7 @@ export function QuoteForm() {
   const { status, errors, problem, done, invalid, error, restart, form } = useEnquiry(readQuote)
   const [currency, setCurrency] = useState<Currency>('USD')
   const [budget, setBudget] = useState(DEFAULT_BUDGET)
+  const [budgetSet, setBudgetSet] = useState(false)
 
   useEffect(() => {
     const country = document.documentElement.getAttribute(COUNTRY_ATTRIBUTE)
@@ -43,6 +44,7 @@ export function QuoteForm() {
             className="btn"
             onClick={() => {
               setBudget(DEFAULT_BUDGET)
+              setBudgetSet(false)
               restart()
             }}
           >
@@ -57,14 +59,13 @@ export function QuoteForm() {
   const email = (
     <div key="email">
       <label className="field">
-        Email address *
+        Email address
         <input
           className="input"
           type="email"
           name="email"
           autoComplete="email"
           maxLength={LIMITS.email}
-          aria-required="true"
           {...invalid('email')}
         />
       </label>
@@ -74,14 +75,13 @@ export function QuoteForm() {
   const phone = (
     <div key="phone">
       <label className="field">
-        Phone or WhatsApp *
+        Phone or WhatsApp
         <input
           className="input"
           type="tel"
           name="phone"
           autoComplete="tel"
           maxLength={LIMITS.phone}
-          aria-required="true"
           {...invalid('phone')}
         />
       </label>
@@ -110,10 +110,10 @@ export function QuoteForm() {
 
       <div>
         <label className="label" htmlFor="project">
-          Tell us about the project <span className="required">*</span>
+          How can we help? <span className="required">*</span>
         </label>
         <p className="hint" id="project-hint">
-          What should it do, and who will use it? Rough notes are fine.
+          A question or a project. Rough notes are fine.
         </p>
         <textarea
           className="input"
@@ -138,6 +138,7 @@ export function QuoteForm() {
         </div>
         <output htmlFor="budget">{budgetText(currency, budget)}</output>
         <input type="hidden" name="currency" value={currency} />
+        {budgetSet && <input type="hidden" name="budget_set" value="yes" />}
         <input
           id="budget"
           type="range"
@@ -146,7 +147,10 @@ export function QuoteForm() {
           max={max}
           step={step}
           value={budget}
-          onChange={(event) => setBudget(Number(event.target.value))}
+          onChange={(event) => {
+            setBudget(Number(event.target.value))
+            setBudgetSet(true)
+          }}
           aria-valuetext={budgetText(currency, budget)}
         />
         <div className="row muted small" aria-hidden="true">
@@ -162,8 +166,11 @@ export function QuoteForm() {
         <DateField id="launch" />
       </div>
 
-      <fieldset>
+      <fieldset aria-describedby="reach-hint">
         <legend>How can we reach you?</legend>
+        <p className="hint" id="reach-hint">
+          Leave an email or a number, whichever you prefer.
+        </p>
         <div className="fields">
           <div>
             <label className="field">
@@ -209,7 +216,7 @@ export function QuoteForm() {
         </div>
       </fieldset>
 
-      <SendRow label="Request quote" sending={status === 'sending'} problem={problem} />
+      <SendRow label="Send" sending={status === 'sending'} problem={problem} />
     </form>
   )
 }

@@ -73,6 +73,8 @@ export const ERRORS = {
   phone: 'Enter a number we can reach you on.',
 }
 
+export const NO_CONTACT = 'Leave an email address or a phone number so we can reply.'
+
 export type QuoteField = keyof typeof ERRORS
 export type QuoteErrors = Partial<Record<QuoteField, string>>
 
@@ -89,7 +91,8 @@ export function readQuote(form: FormData) {
   const quote = {
     need: picks('need', NEEDS),
     project: text('project', LIMITS.project),
-    budget: budgetText(currency, Number(text('budget', 3))),
+    // The slider always has a value, so say when nobody chose it.
+    budget: budgetText(currency, Number(text('budget', 3))) + (form.has('budget_set') ? '' : ' (slider not moved)'),
     currency,
     launch: dateText(text('launch', 10)),
     name: text('name', LIMITS.name),
@@ -104,8 +107,10 @@ export function readQuote(form: FormData) {
   if (!quote.need.length) errors.need = ERRORS.need
   if (!quote.project) errors.project = ERRORS.project
   if (!quote.name) errors.name = ERRORS.name
-  if (!/^\S+@\S+\.\S+$/.test(quote.email)) errors.email = ERRORS.email
-  if (quote.phone.replace(/\D/g, '').length < 7) errors.phone = ERRORS.phone
+  // One way to reply is enough, but whatever they did fill in has to work.
+  if (!quote.email && !quote.phone) errors.email = NO_CONTACT
+  if (quote.email && !/^\S+@\S+\.\S+$/.test(quote.email)) errors.email = ERRORS.email
+  if (quote.phone && quote.phone.replace(/\D/g, '').length < 7) errors.phone = ERRORS.phone
 
   return { quote, errors, valid: Object.keys(errors).length === 0 }
 }

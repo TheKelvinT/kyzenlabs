@@ -17,7 +17,6 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
 
-  // The country pages carry their own form, in the local currency.
   const close = () => setMenuOpen(false)
 
   useEffect(() => {
@@ -40,20 +39,19 @@ export function SiteHeader() {
   return (
     <header className="nav">
       <div className="w bar">
-        {/* A plain link, so the server picks the right home page for the visitor's country. */}
-        <a className="home" href="/" aria-label="Kyzen Labs home">
+        <Link className="home" href="/" aria-label="Kyzen Labs home" onClick={close}>
           <Logo />
-        </a>
+        </Link>
         <nav className="links" aria-label="Main">
           {links}
           <ThemeToggle />
           <Link className="btn s" href="/contact">
-            Request a quote
+            Get in touch
           </Link>
         </nav>
         <div className="compact">
           <Link className="btn s" href="/contact" onClick={close}>
-            Get a quote
+            Get in touch
           </Link>
           <button
             type="button"

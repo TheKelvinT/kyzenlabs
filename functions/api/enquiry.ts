@@ -44,7 +44,7 @@ function readForm(form: FormData, country: string) {
   }
   const { quote, errors, valid } = readQuote(form)
   const message: Message = {
-    title: 'New quote request',
+    title: 'New enquiry',
     rows: [
       ['Name', quote.name],
       ['Company', quote.company],
@@ -57,7 +57,7 @@ function readForm(form: FormData, country: string) {
       ['Country', country],
       ['Sent from', quote.page],
     ],
-    body: ['Project', quote.project],
+    body: ['Message', quote.project],
   }
   return { message, errors, valid }
 }

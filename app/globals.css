@@ -439,8 +439,8 @@ h3 {
 .trusted { background: var(--sheet); border-top: 1px solid var(--ink); }
 .trusted .w { display: grid; justify-items: center; gap: 24px; padding: 40px 0 44px; }
 .trusted h2 { font-size: 15px; line-height: 1.4; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--muted); }
-.trusted ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 54px; }
-.trusted img { width: auto; height: var(--height); filter: brightness(0); opacity: 0.62; }
+.trusted ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 58px; }
+.trusted img { width: auto; height: calc(var(--height) * 0.85); filter: brightness(0); opacity: 0.62; }
 [data-theme='dark'] .trusted img { filter: brightness(0) invert(1); opacity: 0.72; }
 
 /* Service cards */
@@ -933,8 +933,8 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
   .tag b { font-size: 12px; }
   .tag::after { content: ''; position: absolute; inset: -8px 0; }
 
-  .trusted ul { gap: 24px 36px; }
-  .trusted img { height: calc(var(--height) * 0.8); }
+  .trusted ul { gap: 26px 44px; }
+  .trusted img { height: calc(var(--height) * 0.72); }
 
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
 
@@ -950,6 +950,8 @@ main:has(> .sheet:last-child) + .footer { border-top: 0; }
 }
 
 @media (max-width: 560px) {
+  .trusted ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; width: 100%; }
+
   /* One step per screen, with the drawing big enough to watch. */
   .steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .steps > li { gap: 12px; padding-bottom: 22px; border: 1px solid var(--ink); border-radius: var(--radius-control); background: var(--sheet); }

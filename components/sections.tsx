@@ -183,9 +183,9 @@ export function WhatHappensNext() {
     <div>
       <h3>What happens next</h3>
       <ol className="next">
-        <li>An engineer reads your request.</li>
+        <li>An engineer reads your message.</li>
         <li>We reply with questions or a time to talk.</li>
-        <li>You get a written scope and price.</li>
+        <li>If it&rsquo;s a project, you get a written scope and price.</li>
       </ol>
     </div>
   )

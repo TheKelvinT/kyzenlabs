@@ -7,8 +7,8 @@ import { Shell } from '@/components/shell'
 import { EMAIL } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Request a quote',
-  description: 'Get a rough price and timeline for what you want to build. An engineer reads it and replies to you directly.',
+  title: 'Get in touch',
+  description: 'Ask a question, or get a rough price and timeline for what you want to build. An engineer replies to you directly.',
   alternates: { canonical: '/contact' },
 }
 
@@ -18,9 +18,10 @@ export default function Contact() {
       <section className="page-head">
         <div className="w ask">
           <div className="ask-notes">
-            <h1>Request a quote</h1>
+            <h1>Get in touch</h1>
             <p className="lead">
-              Get a rough price and timeline for what you want to build. The more you tell us, the closer the estimate.
+              Ask a question, or get a rough price and timeline for what you want to build. The more you tell us, the closer
+              the estimate.
             </p>
             <WhatHappensNext />
             <div>
