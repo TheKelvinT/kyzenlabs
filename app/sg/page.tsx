@@ -15,7 +15,6 @@ export default function Singapore() {
       lang="en-SG"
       country="Singapore"
       people="Singapore"
-      headline="Run the day without chasing updates."
       drawing="scene-singapore"
       alt="A depot, delivery vans and a customer site in front of a screen showing each team's jobs for the day"
       notes={[

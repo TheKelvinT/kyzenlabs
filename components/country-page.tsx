@@ -1,6 +1,6 @@
 import { Drawing, type DrawingName } from './drawing'
 import { QuoteForm } from './quote-form'
-import { NotAnAgency, ServiceSchedule, WhatHappensNext } from './sections'
+import { HEADLINE, NotAnAgency, Promises, ServiceSchedule, WhatHappensNext } from './sections'
 import { Shell } from './shell'
 import type { Currency } from '@/lib/quote'
 import { EMAIL } from '@/lib/site'
@@ -9,7 +9,6 @@ export type CountryContent = {
   lang: string
   country: string
   people: string
-  headline: string
   drawing: DrawingName
   alt: string
   notes: { title: string; text: string }[]
@@ -23,10 +22,10 @@ export function CountryPage(content: CountryContent) {
       <section className="page-head">
         <div className="w">
           <div className="text">
-            <h1>{content.headline}</h1>
+            <h1>{HEADLINE}</h1>
             <p className="lead">
-              We build business systems, websites and automation for {content.people} companies. You deal directly with
-              the senior engineer who builds yours.
+              We build the websites, systems and AI that help {content.people} companies win more customers and waste
+              fewer hours. You work directly with the senior engineers who build it.
             </p>
             <div className="actions">
               <a className="btn" href="#quote">
@@ -36,6 +35,7 @@ export function CountryPage(content: CountryContent) {
                 Contact us
               </a>
             </div>
+            <Promises />
           </div>
           <div>
             <Drawing name={content.drawing} alt={content.alt} eager />

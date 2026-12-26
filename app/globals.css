@@ -237,6 +237,10 @@ h3 {
   align-items: center;
 }
 
+.promises { display: grid; gap: 10px; font-weight: 500; }
+.promises li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; }
+.promises svg { margin-top: 4px; color: var(--orange-deep); }
+
 /* Buttons */
 
 .btn {
@@ -360,7 +364,7 @@ h3 {
   padding: 56px 0 72px;
 }
 
-.hero .text { display: grid; gap: 28px; justify-items: start; }
+.hero .text { display: grid; gap: 28px; justify-items: start; align-self: start; padding-top: 40px; }
 
 .floors {
   position: relative;
@@ -869,7 +873,7 @@ main:has(> .sheet:last-child) + .title-block { border-top: 0; }
   .page-head .w.ask, .page-head .w:not(.ask, .single) { grid-template-columns: minmax(0, 1fr); }
 
   .hero .w { padding: 40px 0 56px; gap: 44px; }
-  .hero .text { gap: 22px; }
+  .hero .text { gap: 22px; padding-top: 0; }
   .top { margin-bottom: 32px; }
   .group-questions { margin-top: 44px; gap: 16px; }
   .actions, .actions .btn { width: 100%; }

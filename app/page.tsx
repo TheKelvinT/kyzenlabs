@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Drawing, type DrawingName } from '@/components/drawing'
 import { Questions } from '@/components/questions'
-import { NotAnAgency, QuoteCall, ServiceSchedule } from '@/components/sections'
+import { HEADLINE, NotAnAgency, Promises, QuoteCall, ServiceSchedule } from '@/components/sections'
 import { Shell } from '@/components/shell'
 import { homeLanguages } from '@/lib/site'
 
@@ -102,19 +102,20 @@ export default function Home() {
       <section className="hero">
         <div className="w">
           <div className="text">
-            <h1>Work directly with the engineers who build your software.</h1>
+            <h1>{HEADLINE}</h1>
             <p className="lead">
-              Kyzen Labs designs and builds websites, business systems and AI automation. The senior people doing the
-              work are the people you talk to, from the first call to launch and after.
+              We build the websites, systems and AI that help you win more customers and waste fewer hours. You work
+              directly with the senior engineers who build it.
             </p>
             <div className="actions">
               <Link className="btn" href="/contact">
                 Request a quote
               </Link>
               <Link className="strong" href="/services">
-                See what we can change for you
+                See what changes for you
               </Link>
             </div>
+            <Promises />
           </div>
           <div className="floors">
             <span className="rod" style={{ left: '1.8%' }} />

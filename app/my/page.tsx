@@ -15,7 +15,6 @@ export default function Malaysia() {
       lang="en-MY"
       country="Malaysia"
       people="Malaysian"
-      headline="See every outlet from one screen."
       drawing="scene-malaysia"
       alt="Three shophouse outlets in front of a screen showing sales and stock for each one"
       notes={[
