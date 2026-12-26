@@ -4,7 +4,7 @@ export function Questions({ items, openFirst }: { items: Question[]; openFirst?:
   return (
     <div className="questions">
       {items.map(({ q, a }, i) => (
-        <details className="qa" key={q} open={openFirst && i === 0}>
+        <details name="faq" className="qa" key={q} open={openFirst && i === 0}>
           <summary>{q}</summary>
           <p>{a}</p>
         </details>
