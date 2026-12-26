@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Archivo } from 'next/font/google'
 import { SITE_URL } from '@/lib/site'
+import { themeScript } from '@/lib/theme'
 import './globals.css'
 
 const archivo = Archivo({
@@ -24,16 +25,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#1e2429' },
-  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // Cloudflare adds the visitor's country to this tag, so it can differ from the built page.
+    // The theme script and Cloudflare both add to this tag, so it can differ from the built page.
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   )

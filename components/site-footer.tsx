@@ -26,7 +26,7 @@ export function SiteFooter() {
           </div>
           <div>
             <b>Region</b>
-            <Link href="/">Global</Link>
+            <Link href="/?region=global">Global</Link>
             <Link href="/my">Malaysia</Link>
             <Link href="/sg">Singapore</Link>
           </div>

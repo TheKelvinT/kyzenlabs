@@ -2,7 +2,7 @@ import { COMPANY, EMAIL } from '@/lib/site'
 
 /**
  * Describes what the site really does. Update both languages, and the date, when any of these change:
- * form fields (lib/quote.ts), where requests go (functions/telegram.ts), cookies (lib/region.ts), hosting or analytics.
+ * form fields (lib/quote.ts), where requests go (functions/telegram.ts), cookies or browser storage (lib/theme.ts), hosting or analytics.
  */
 type Notice = { id: string; lang?: string; title: string; updated: string; items: { topic: string; text: React.ReactNode[] }[] }
 
@@ -28,7 +28,7 @@ export const english: Notice = {
     {
       topic: 'What we pick up automatically',
       text: [
-        'Our hosting provider works out your country from your IP address. We use it to show the right currency and to suggest a local page. It is included with your quote request, along with the page you sent it from.',
+        'Our hosting provider works out your country from your IP address. We use it to show the right currency and to open the home page for Malaysia or Singapore. It is included with your quote request, along with the page you sent it from.',
         'When you send the form, we hold your IP address in memory for a short time to stop repeated or automated requests. It is not included with your request.',
       ],
     },
@@ -54,7 +54,7 @@ export const english: Notice = {
     {
       topic: 'Cookies',
       text: [
-        "We set one cookie, only if we've suggested a local page to you. It remembers that we asked, so we don't ask again, and it expires after one year. We don't use analytics or advertising cookies.",
+        "We don't set any cookies, and we don't use analytics or advertising trackers. If you switch between light and dark mode, your browser remembers that choice on your own device.",
       ],
     },
     {
@@ -102,7 +102,7 @@ export const malay: Notice = {
     {
       topic: 'Maklumat yang diterima secara automatik',
       text: [
-        'Penyedia pengehosan kami mengenal pasti negara anda daripada alamat IP anda. Kami menggunakannya untuk memaparkan mata wang yang betul dan mencadangkan halaman tempatan. Maklumat negara ini disertakan dengan permintaan sebut harga anda, bersama halaman tempat anda menghantarnya.',
+        'Penyedia pengehosan kami mengenal pasti negara anda daripada alamat IP anda. Kami menggunakannya untuk memaparkan mata wang yang betul dan membuka halaman utama untuk Malaysia atau Singapura. Maklumat negara ini disertakan dengan permintaan sebut harga anda, bersama halaman tempat anda menghantarnya.',
         'Apabila anda menghantar borang, kami menyimpan alamat IP anda dalam memori untuk tempoh yang singkat bagi menghalang permintaan berulang atau automatik. Alamat IP tidak disertakan dengan permintaan anda.',
       ],
     },
@@ -128,7 +128,7 @@ export const malay: Notice = {
     {
       topic: 'Kuki',
       text: [
-        'Kami menetapkan satu kuki sahaja, iaitu jika kami pernah mencadangkan halaman tempatan kepada anda. Kuki ini mengingati bahawa kami telah bertanya supaya kami tidak bertanya lagi, dan tamat tempoh selepas satu tahun. Kami tidak menggunakan kuki analitik atau pengiklanan.',
+        'Kami tidak menetapkan sebarang kuki dan tidak menggunakan penjejak analitik atau pengiklanan. Jika anda menukar antara mod cerah dan mod gelap, pelayar anda mengingati pilihan itu pada peranti anda sendiri.',
       ],
     },
     {

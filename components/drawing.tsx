@@ -21,22 +21,23 @@ type Props = { name: DrawingName; alt: string; className?: string; style?: React
 
 export function Drawing({ name, alt, className = '', style, eager }: Props) {
   const [width, height] = SIZES[name]
-  const img = (
+  const img = (file: string, theme = '', lazy = !eager) => (
     <img
-      src={`/drawings/${name}.svg`}
+      src={`/drawings/${file}.svg`}
       alt={alt}
       width={width}
       height={height}
-      loading={eager ? undefined : 'lazy'}
-      className={`drawing ${className}`.trim()}
+      loading={lazy ? 'lazy' : undefined}
+      className={`drawing ${className} ${theme}`.trim().replace(/ +/g, ' ')}
       style={style}
     />
   )
-  if (!HAS_NIGHT.includes(name)) return img
+  if (!HAS_NIGHT.includes(name)) return img(name)
   return (
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcSet={`/drawings/${name}-night.svg`} />
-      {img}
-    </picture>
+    <>
+      {img(name, 'day')}
+      {/* Lazy, so it only downloads when it's shown. */}
+      {img(`${name}-night`, 'night', true)}
+    </>
   )
 }

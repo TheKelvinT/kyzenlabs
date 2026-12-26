@@ -1,7 +1,7 @@
-/* Kyzen Labs. Values come from the brand's tokens.json: Light by default, Night when the visitor's device is set to dark. */
+/* Kyzen Labs. Values come from the brand's tokens.json: Light by default, Night when lib/theme.ts sets data-theme to dark. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --ink: #1e2429;
   --soft: #3a444a;
@@ -25,30 +25,28 @@
   --radius-control: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #f3f5f4;
-    --soft: #d2d8da;
-    --muted: #a9b3b7;
-    --placeholder: #98a2a7;
-    --paper: #161b1f;
-    --sheet: #1e2429;
-    --panel: #0f1316;
-    --on-panel: #f3f5f4;
-    --panel-grid: #1d2327;
-    --action: #f3f5f4;
-    --on-action: #1e2429;
-    --grid-major: #262d32;
-    --grid-minor: #1d2327;
-    --line: #39434a;
-    --orange-deep: #ff9c7e;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
 
-  /* Paper-white drawings are harsh on a dark page, so take the edge off. */
-  .drawing {
-    filter: brightness(0.92);
-  }
+  --ink: #f3f5f4;
+  --soft: #d2d8da;
+  --muted: #a9b3b7;
+  --placeholder: #98a2a7;
+  --paper: #161b1f;
+  --sheet: #1e2429;
+  --panel: #0f1316;
+  --on-panel: #f3f5f4;
+  --panel-grid: #1d2327;
+  --action: #f3f5f4;
+  --on-action: #1e2429;
+  --grid-major: #262d32;
+  --grid-minor: #1d2327;
+  --line: #39434a;
+  --orange-deep: #ff9c7e;
 }
+
+/* Paper-white drawings are harsh on a dark page, so take the edge off. */
+[data-theme='dark'] .drawing { filter: brightness(0.92); }
 
 /* Base */
 
@@ -89,6 +87,11 @@ img {
   max-width: 100%;
   height: auto;
 }
+
+/* Things that come in a light and a dark version. */
+.night,
+[data-theme='dark'] .day { display: none; }
+[data-theme='dark'] .night { display: block; }
 
 a {
   color: inherit;
@@ -270,61 +273,6 @@ h3 {
   font-size: 16px;
 }
 
-/* Region bar */
-
-/* Hidden unless data-suggest on <html> names the same country. */
-.region-bar {
-  display: none;
-  background: var(--panel);
-  color: var(--on-panel);
-  font-size: 16px;
-  line-height: 1.35;
-}
-
-html[data-suggest='MY'] .region-bar[data-for='MY'],
-html[data-suggest='SG'] .region-bar[data-for='SG'] { display: block; }
-
-.region-bar .w {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  align-items: center;
-  padding: 12px 0;
-}
-
-.region-bar p { flex: 1 1 220px; }
-
-.region-bar a,
-.region-bar button {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  border: 0;
-  border-radius: var(--radius-control);
-  font: inherit;
-  font-size: 15px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.region-bar a {
-  padding: 0 16px;
-  background: #fff;
-  color: #1e2429;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.region-bar a:hover { background: #fdebe4; }
-
-.region-bar button {
-  padding: 0 6px;
-  background: none;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 /* Header */
 
 .nav {
@@ -350,30 +298,32 @@ html[data-suggest='SG'] .region-bar[data-for='SG'] { display: block; }
   font-weight: 500;
 }
 
-.nav .links a:not(.btn),
-.nav summary {
+.nav .links a:not(.btn) {
   text-decoration: none;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
 
-.nav summary { gap: 6px; }
 .nav [aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; }
 
-.region { position: relative; }
-
-.region > div {
-  position: absolute;
-  right: 0;
-  top: 48px;
-  z-index: 10;
-  display: grid;
-  width: 180px;
-  padding: 8px 20px;
-  background: var(--sheet);
-  border: 1px solid var(--ink);
+/* An icon in the bar, a full row in the phone menu. */
+.theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
+
+.theme-toggle:hover { color: var(--orange-deep); }
+.theme-toggle svg { display: block; margin: auto; }
+.links .theme-toggle .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.menu .theme-toggle { text-align: left; line-height: 48px; }
+.menu .theme-toggle svg { display: inline-block; margin: 0 12px -3px 0; }
 
 .nav .compact { display: none; }
 
@@ -909,7 +859,7 @@ main:has(> .sheet:last-child) + .title-block { border-top: 0; }
 
   .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .steps > li { grid-template-columns: 104px minmax(0, 1fr); gap: 8px 20px; }
-  .steps picture, .steps > li > img { grid-row: 1 / 4; align-self: start; }
+  .steps > li > img { grid-row: 1 / 4; align-self: start; }
   .steps img { margin: 0; aspect-ratio: auto; }
   .steps h3, .steps p { grid-column: 2; }
 

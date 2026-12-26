@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Drawing, type DrawingName } from '@/components/drawing'
-import { RegionBar } from '@/components/region-bar'
 import { NotAnAgency, QuoteCall, ServiceSchedule } from '@/components/sections'
 import { Shell } from '@/components/shell'
 import { homeLanguages } from '@/lib/site'
@@ -98,7 +97,7 @@ const QUESTIONS = [
 
 export default function Home() {
   return (
-    <Shell bar={<RegionBar />}>
+    <Shell>
       <section className="hero">
         <div className="w">
           <div className="text">

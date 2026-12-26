@@ -1,6 +1,7 @@
 # Kyzen Labs website
 
-Next.js site for [kyzenlabs.com](https://www.kyzenlabs.com). It follows the visitor's light or dark setting.
+Next.js site for [kyzenlabs.com](https://www.kyzenlabs.com). It follows the visitor's light or dark setting until they pick one with the switch in the header.
+Visitors from Malaysia and Singapore open their local home page; `/?region=global` always shows the global one.
 
 | Page | Address |
 | --- | --- |

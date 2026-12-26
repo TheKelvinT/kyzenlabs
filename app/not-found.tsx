@@ -13,9 +13,9 @@ export default function NotFound() {
             <h1>There&rsquo;s nothing at this address.</h1>
             <p className="lead">The page may have moved. Start from the home page, or tell us what you were after.</p>
             <div className="actions">
-              <Link className="btn" href="/">
+              <a className="btn" href="/">
                 Go to the home page
-              </Link>
+              </a>
               <Link className="strong" href="/contact">
                 Request a quote
               </Link>
