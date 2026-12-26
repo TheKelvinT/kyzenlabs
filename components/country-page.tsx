@@ -77,6 +77,7 @@ export function CountryPage(content: CountryContent) {
               Get a rough price and timeline for what you want to build. The more you tell us, the closer the estimate.
             </p>
             <WhatHappensNext />
+            <Drawing className="wide-only" name="step-talk" alt="Two people at a table on an empty plot" />
           </div>
           <QuoteForm currency={content.currency} phoneFirst={content.phoneFirst} />
         </div>

@@ -587,12 +587,15 @@ h3 {
 .ask-notes { display: grid; gap: 28px; }
 .ask-notes h3 { margin-bottom: 14px; }
 
-/* Stays in view beside the long form. Short screens lose the drawing so the words still fit. */
+/* Stays in view beside the long form. The drawing takes the height the words leave free. */
+.ask-notes .drawing { width: 100%; max-height: calc(100vh - 440px); object-fit: contain; object-position: left; }
+.page-head .ask-notes .drawing { max-height: calc(100vh - 600px); }
+
 @media (min-width: 861px) and (min-height: 600px) {
   .ask-notes { position: sticky; top: 32px; }
 }
-@media (max-height: 839px) {
-  .ask-notes .drawing { display: none; }
+@media (max-height: 719px) {
+  .page-head .ask-notes .drawing { display: none; }
 }
 
 .group-name { margin-top: 14px; }
