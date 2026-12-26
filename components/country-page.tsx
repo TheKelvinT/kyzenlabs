@@ -37,16 +37,28 @@ export function CountryPage(content: CountryContent) {
             </div>
             <Promises />
           </div>
-          <div>
-            <Drawing name={content.drawing} alt={content.alt} eager />
-            <p className="muted small example">Example data</p>
-          </div>
+          <Drawing name={content.drawing} alt={content.alt} eager />
         </div>
       </section>
 
       <section className="sec sheet">
         <div className="w">
-          <h2 className="section-title">Built for how business runs in {content.country}</h2>
+          <div className="top">
+            <h2>What changes for you</h2>
+            <p className="lead">Start with one. The next can be added later and will share the same data.</p>
+          </div>
+          <ServiceSchedule />
+        </div>
+      </section>
+
+      <NotAnAgency />
+
+      <section className="sec sheet">
+        <div className="w">
+          <div className="top">
+            <h2>Whatever we build, it fits how {content.country} works</h2>
+            <p className="lead">Local details we plan for from the start, whichever service you choose.</p>
+          </div>
           <ul className="local">
             {content.notes.map((note) => (
               <li key={note.title}>
@@ -55,15 +67,6 @@ export function CountryPage(content: CountryContent) {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <NotAnAgency />
-
-      <section className="sec sheet">
-        <div className="w">
-          <h2 className="section-title">What changes for you</h2>
-          <ServiceSchedule />
         </div>
       </section>
 

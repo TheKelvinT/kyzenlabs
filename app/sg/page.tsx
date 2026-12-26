@@ -20,20 +20,20 @@ export default function Singapore() {
       notes={[
         {
           // IRAS phases this in from 2028 to April 2031. Check it again before each update.
-          title: 'InvoiceNow',
+          title: 'Ready for InvoiceNow',
           text: 'IRAS is extending InvoiceNow to all GST-registered businesses by April 2031. We plan your invoicing so it is ready when your date arrives.',
         },
         {
-          title: 'Local payments',
+          title: 'Customers pay how they like',
           text: 'PayNow, cards and e-wallets, through the payment provider that suits you.',
         },
         {
-          title: 'Clear records',
-          text: 'Access by role, and a history of who changed what, so data protection questions have an answer.',
+          title: 'Know who changed what',
+          text: 'Access by role and a history of every change, so data protection questions have an answer.',
         },
         {
-          title: 'Priced in Singapore dollars',
-          text: 'You see the scope and the price in writing before any work starts.',
+          title: 'Quoted in Singapore dollars',
+          text: 'The scope and the price are in writing before any work starts.',
         },
       ]}
       currency="SGD"
