@@ -140,10 +140,12 @@ export function TwoWays({ title = 'Ready to pull ahead?' }) {
   )
 }
 
-function Plan({ label, rooms, direct }: { label: string; rooms: string[]; direct?: boolean }) {
+function Plan({ label, note, rooms, direct }: { label: string; note: string; rooms: string[]; direct?: boolean }) {
   return (
     <div>
-      <p>{label}</p>
+      <p>
+        <b>{label}</b> {note}
+      </p>
       <div className="plan">
         <span className={direct ? 'route direct' : 'route'} />
         {rooms.map((room) => (
@@ -168,8 +170,8 @@ export function NotAnAgency() {
           </p>
         </div>
         <div className="compare">
-          <Plan label="The usual route" rooms={['You', 'Sales', 'Account manager', 'Project manager', 'Engineer']} />
-          <Plan label="With Kyzen Labs" rooms={['You', 'Senior engineer']} direct />
+          <Plan label="The usual route" note="3 people in between" rooms={['You', 'Sales', 'Account manager', 'Project manager', 'Engineer']} />
+          <Plan label="With Kyzen Labs" note="Nobody in between" rooms={['You', 'Senior engineer']} direct />
         </div>
       </div>
     </section>

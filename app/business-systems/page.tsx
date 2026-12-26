@@ -58,7 +58,7 @@ export default function BusinessSystems() {
               </Link>
             </div>
           </div>
-          <Drawing name="floor-run" alt="Stock shelves, desks and a dashboard showing every branch" eager />
+          <Drawing name="floor-run" alt="Stock shelves, desks and a dashboard showing every branch" />
         </div>
       </section>
 

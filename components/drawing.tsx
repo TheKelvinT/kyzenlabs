@@ -18,22 +18,23 @@ const SIZES = {
 export type DrawingName = keyof typeof SIZES
 
 /** Browsers keep drawings for hours. Raise this when one changes, so people get the new one at once. */
-export const DRAWINGS = '?v=2'
+export const DRAWINGS = '?v=3'
 
 /** These have thin lines on the open page background, which need a lighter colour at night. */
 const HAS_NIGHT: DrawingName[] = ['step-draw', 'step-build', 'step-improve']
 
-type Props = { name: DrawingName; alt: string; className?: string; style?: React.CSSProperties; eager?: boolean }
+type Props = { name: DrawingName; alt: string; className?: string; style?: React.CSSProperties }
 
-export function Drawing({ name, alt, className = '', style, eager }: Props) {
+export function Drawing({ name, alt, className = '', style }: Props) {
   const [width, height] = SIZES[name]
-  const img = (file: string, theme = '', lazy = !eager) => (
+  // Always lazy: React preloads eager images, and Safari freezes the movement in a drawing that was preloaded.
+  const img = (file: string, theme = '') => (
     <img
       src={`/drawings/${file}.svg${DRAWINGS}`}
       alt={alt}
       width={width}
       height={height}
-      loading={lazy ? 'lazy' : undefined}
+      loading="lazy"
       className={`drawing ${className} ${theme}`.trim().replace(/ +/g, ' ')}
       style={style}
     />
@@ -42,8 +43,7 @@ export function Drawing({ name, alt, className = '', style, eager }: Props) {
   return (
     <>
       {img(name, 'day')}
-      {/* Lazy, so it only downloads when it's shown. */}
-      {img(`${name}-night`, 'night', true)}
+      {img(`${name}-night`, 'night')}
     </>
   )
 }

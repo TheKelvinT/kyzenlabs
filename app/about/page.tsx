@@ -32,7 +32,7 @@ export default function About() {
               should be, and we do it for businesses in any industry.
             </p>
           </div>
-          <Drawing name="step-build" alt="A crane lowering an orange block onto a half-built building" eager />
+          <Drawing name="step-build" alt="A crane lowering an orange block onto a half-built building" />
         </div>
       </section>
 

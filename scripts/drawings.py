@@ -17,7 +17,7 @@ def style(css): return f'<style>{css}{LIFE}{CALM}</style>'
 
 # People shift on their feet and trees lean in the wind, in every drawing.
 LIFE = ('.who,.tree{transform-box:fill-box;transform-origin:50% 100%}.who{animation:who 1.7s ease-in-out infinite alternate}.tree{animation:tree 2.8s ease-in-out infinite alternate}'
-        '@keyframes who{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) scaleY(1.03)}}@keyframes tree{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}')
+        '@keyframes who{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg) scaleY(1.04)}}@keyframes tree{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}')
 
 
 def alive(shapes):
@@ -42,19 +42,50 @@ def grow(scale): return f'transform:translate(149px,52px) skewY(30deg) scaleY({s
 
 BARS = ''.join(f'.b{i}{{animation:bar 7s ease-in-out {i * .12:.2f}s infinite}}' for i in range(6))
 SWAY = loop('sway', 'to{transform:translateY(-14px)}', 2.2, extra='alternate')
+BRISK = '.left .who,.right .who,.visit .who{animation-duration:.38s}'
 MARCH = '@keyframes march{to{stroke-dashoffset:-%s}}'
 
 # file: ([(first shape, last shape, class)], css)
 MOVES = {
-    'floor-found': ([(95, 95, 'bob'), (97, 97, 'walk')],
-        loop('bob', 'to{transform:translateY(-14px)}', 1.3, extra='alternate') + loop('walk', '0%,8%{transform:none}50%,58%{transform:translate(42px,24px)}100%{transform:none}', 11)),
-    'floor-serve': ([(41, 41, 'c1'), (104, 105, 'c0'), (106, 107, 'c1'), (108, 109, 'c2'), (110, 111, 'c3')],
-        appear('c0', 4) + appear('c1', 20) + appear('c2', 38) + appear('c3', 54)),
-    'floor-run': ([(31 + i, 31 + i, f'b{i}') for i in range(6)] + [(185, 204, 'cart')],
-        f'@keyframes bar{{0%{{{grow(.15)}}}22%,86%{{{grow(1)}}}100%{{{grow(.15)}}}}}' + BARS + loop('cart', '0%,10%{transform:none}50%,60%{transform:translate(31px,18px)}100%{transform:none}', 9)),
-    'floor-auto': ([(135, 138, 'in'), (139, 142, 'out')],
-        loop('in', '0%{opacity:0}30%{opacity:1}100%{opacity:1;transform:translate(46px,26.6px)}', 2.8, 'linear')
-        + loop('out', '0%,35%{opacity:1}100%{opacity:0;transform:translate(46px,26.6px)}', 2.8, 'linear')),
+    # Someone clicks Order now on the shop's site and gets a tick; people walk past, one goes in.
+    'floor-found': ([(95, 95, 'pin'), (94, 94, 'spot'), (54, 55, 'press'), (96, 96, 'visit'), (97, 97, 'left'), (98, 98, 'right')],
+        loop('pin', '0%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}50%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}', 1.5, 'linear')
+        + '.spot{transform-box:fill-box;transform-origin:center}' + loop('spot', '50%{transform:scale(.6);opacity:.5}', 1.5)
+        + '.press{transform-box:fill-box;transform-origin:center}' + loop('press', '0%,24%{transform:none}28%{transform:scale(.86)}32%,100%{transform:none}', 6)
+        + '.bought{opacity:0}' + loop('bought', '0%,33%{opacity:0}37%,88%{opacity:1}94%,100%{opacity:0}', 6, 'linear')
+        + '.pointer{opacity:0}' + loop('pointer', '0%{opacity:0;transform:translate(150px,120px)}6%{opacity:1}24%,40%{opacity:1;transform:none}56%,100%{opacity:0;transform:translate(60px,90px)}', 6)
+        + loop('visit', '0%{opacity:0;transform:translate(-208px,-120px)}6%{opacity:1}52%,56%{opacity:1;transform:none}72%{opacity:1;transform:translate(64px,-37px)}78%,100%{opacity:0;transform:translate(66px,-38px)}', 9, 'linear')
+        + loop('left', '0%{opacity:0;transform:translate(180px,104px)}7%,93%{opacity:1}100%{opacity:0;transform:translate(-120px,-69px)}', 10, 'linear', delay=-4)
+        + loop('right', '0%{opacity:0;transform:translate(-40px,-23px)}7%,93%{opacity:1}100%{opacity:0;transform:translate(262px,151px)}', 11, 'linear', delay=-3) + BRISK),
+    # Messages arrive, the parcel goes along the counter, a sold box leaves and the next one drops in.
+    'floor-serve': ([(41, 41, 'c1'), (43, 43, 'c2'), (45, 45, 'c3'), (104, 105, 'c0'), (106, 107, 'c1'), (108, 109, 'c2'), (110, 111, 'c3'), (79, 79, 'till'), (93, 93, 'blink'), (94, 96, 'pass'), (113, 113, 'shop'), (118, 120, 'sold')],
+        appear('c0', 1) + appear('c1', 12) + appear('c2', 26) + appear('c3', 40) + loop('blink', '50%{opacity:.15}', 1)
+        + loop('till', '0%,10%{transform:none}40%,55%{transform:translate(-74px,-43px)}85%,100%{transform:none}', 7)
+        + loop('pass', '0%{opacity:0;transform:translate(-6px,-46px)}12%,40%{opacity:1;transform:none}75%{opacity:1;transform:translate(46px,26.5px)}85%,100%{opacity:0;transform:translate(46px,-20px)}', 7)
+        + loop('shop', '0%,12%{transform:none}38%,58%{transform:translate(30px,38px)}86%,100%{transform:none}', 7)
+        + loop('sold', '0%,48%{opacity:1;transform:none}64%{opacity:0;transform:translateY(-70px)}65%{opacity:0;transform:translateY(-90px)}70%{opacity:1}80%{transform:none}84%{transform:translateY(-9px)}88%,100%{opacity:1;transform:none}', 7) + BRISK),
+    # The trolley loads at the shelf and crosses the floor, screens fill in, a request gets approved.
+    'floor-run': ([(31 + i, 31 + i, f'b{i}') for i in range(6)] + [(39, 39, 'tick'), (42, 42, 'tick t2'), (45, 45, 'tick t3')]
+        + [(139 + i, 139 + i, f'row r{i}') for i in range(8)] + [(173 + i, 173 + i, f'row r{i}') for i in range(7)] + [(201, 203, 'top'), (185, 204, 'cart'), (212, 213, 'press')],
+        f'@keyframes bar{{0%{{{grow(.15)}}}22%,86%{{{grow(1)}}}100%{{{grow(.15)}}}}}' + BARS
+        + loop('cart', '0%,16%{transform:translate(-55px,-32px)}46%,62%{transform:translate(52px,30px)}94%,100%{transform:translate(-55px,-32px)}', 8)
+        + loop('top', '0%,2%{opacity:0;transform:translateY(-70px)}6%{opacity:1}13%,50%{opacity:1;transform:none}60%,100%{opacity:0;transform:translateY(-70px)}', 8)
+        + loop('row', '0%{opacity:0}5%,82%{opacity:1}90%,100%{opacity:0}', 4, 'linear') + ''.join(f'.r{i}{{animation-delay:{i * .22:.2f}s}}' for i in range(8))
+        + loop('tick', '0%,70%{opacity:1}76%{opacity:.1}84%{opacity:1}', 3, 'linear') + '.t2{animation-delay:-1s}.t3{animation-delay:-2s}'
+        + '.press{transform-box:fill-box;transform-origin:center}' + loop('press', '0%,34%{transform:none}39%{transform:scale(.84)}44%,100%{transform:none}', 5)
+        + '.yes{opacity:0}' + loop('yes', '0%,43%{opacity:0}48%,90%{opacity:1}96%,100%{opacity:0}', 5, 'linear')),
+    # Invoices step through the machine: in on the left, read on the screen, out on the right.
+    'floor-auto': ([(101, 108, 'feed'), (110, 117, 'hum'), (114, 114, 'l1'), (115, 115, 'l2'), (116, 116, 'l3'), (143, 143, 'mind'), (144, 144, 'fetch')]
+        + [(29, 29, 'n1'), (30, 30, 'w1'), (32, 32, 'n2'), (33, 33, 'w2'), (35, 35, 'n3'), (36, 36, 'w3')],
+        loop('feed', '0%{transform:none}60%,100%{transform:translate(45px,26px)}', 2.4) + loop('ship', '0%{transform:none}60%,100%{transform:translate(46.7px,27px)}', 2.4)
+        + '.new{opacity:0}' + loop('new', '0%{opacity:0}35%,100%{opacity:1}', 2.4, 'linear') + loop('gone', '0%,20%{opacity:1}60%,100%{opacity:0}', 2.4, 'linear')
+        + loop('hum', '50%{transform:translateY(-1.6px)}', .3, 'linear')
+        + ''.join(loop(f'l{i + 1}', f'0%,{4 + i * 16}%{{opacity:0}}{9 + i * 16}%,92%{{opacity:1}}98%,100%{{opacity:0}}', 4.8, 'linear') for i in range(3))
+        + '.scan{opacity:0}' + loop('scan', '0%{opacity:0;transform:none}5%{opacity:.75}40%{opacity:.75;transform:translateY(58px)}45%,100%{opacity:0;transform:translateY(58px)}', 4.8, 'linear')
+        + ''.join(f'.n{i + 1} path{{animation:node 7.2s linear {(i - 3) * 2.4:.1f}s infinite}}.w{i + 1} path{{animation:word 7.2s linear {(i - 3) * 2.4:.1f}s infinite}}' for i in range(3))
+        + '@keyframes node{0%,30%{fill:#F1552C}35%,95%{fill:#fff}100%{fill:#F1552C}}@keyframes word{0%,30%{fill:#fff}35%,95%{fill:#1E2429}100%{fill:#fff}}'
+        + loop('mind', '0%,8%{transform:none}46%,58%{transform:translate(66px,38px)}96%,100%{transform:none}', 7.2)
+        + loop('fetch', '0%,10%{transform:none}35%,50%{transform:translate(38px,22px)}80%,100%{transform:none}', 4.8)),
     'scene-singapore': ([(51, 51, 'job'), (110, 123, 'drive')],
         loop('drive', '0%{opacity:0;transform:translate(-31px,-18px)}8%{opacity:1}20%{transform:translate(-31px,-18px)}80%{transform:translate(62px,36px)}92%{opacity:1}100%{opacity:0;transform:translate(62px,36px)}', 7)
         + loop('job', '50%{opacity:.35}', 2.4)),
@@ -80,6 +111,31 @@ def delivery(shapes):
     shapes += [f'<path transform="translate(0 31.2)"{shapes[52][5:]}', f'<g id="van" transform="translate(-125.8 126.2) scale(.82)">{van}</g>']
 
 
+def paper(shapes, first, last, dx, dy): return f'<g transform="translate({dx} {dy})">' + ''.join(shapes[first:last + 1]) + '</g>'
+
+
+def machine(shapes):
+    # One more sheet waiting on each belt, so the line never has a gap. The clip hides a sheet until it leaves the slot.
+    shapes[101] = '<g class="new">' + paper(shapes, 101, 104, -45, -26) + '</g>' + shapes[101]
+    coming = paper(shapes, 135, 138, -46.7, -27)
+    shapes[135] = '<clipPath id="slot"><path d="M57.2 255L112.6 223L420 400.500L364 432.500Z"/></clipPath><g clip-path="url(#slot)"><g class="ship">' + coming + shapes[135]
+    shapes[139] = '<g class="gone">' + shapes[139]
+    shapes[142] += '</g></g></g>'
+    shapes[113] += '<path class="scan" d="M-53.8 163L26.200 209.200L26.200 215.200L-53.8 169Z" fill="#FF8159"/>'
+
+
+def approved(shapes): shapes[213] += f'<path class="yes" d="M112 323L119 335L135 322" fill="none" stroke="{ORANGE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def order(shapes):
+    # The picture on the shop's site turns into a tick once the pointer has clicked.
+    shapes[58] += (f'<g class="bought"><path d="M-34.6 166L41.6 210L41.6 152L-34.6 108Z" fill="{ORANGE}" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>'
+                   '<path d="M-17 153L-3 175L24 163" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    shapes[89] += f'<path class="pointer" d="M-108 110l0 27l7 -6l5 11l6 -3l-5 -11l9 -1Z" fill="#fff" stroke="{INK}" stroke-width="1.8" stroke-linejoin="round"/>'
+
+
+PROPS = {'scene-malaysia': delivery, 'floor-auto': machine, 'floor-run': approved, 'floor-found': order}
+
 for name, (groups, css) in MOVES.items():
     for file in (OUT / f'{name}.svg', OUT / f'{name}-night.svg'):
         if not file.exists() or '<style>' in (svg := file.read_text()): continue
@@ -88,8 +144,8 @@ for name, (groups, css) in MOVES.items():
         shapes = SHAPE.findall(body)
         count = len(''.join(shapes))
         assert count == len(body), f'{file}: unexpected markup'
-        if name == 'scene-malaysia': delivery(shapes)
         shapes = alive(shapes)
+        if name in PROPS: PROPS[name](shapes)
         for first, last, cls in groups:
             shapes[first] = f'<g class="{cls}">' + shapes[first]
             shapes[last] += '</g>'

@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: Props) {
               </Link>
             </div>
           </div>
-          <Drawing name={drawing} alt={alt} eager />
+          <Drawing name={drawing} alt={alt} />
         </div>
       </section>
 

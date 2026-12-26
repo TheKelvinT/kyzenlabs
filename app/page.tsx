@@ -101,8 +101,7 @@ export default function Home() {
                 name={floor.drawing}
                 alt={floor.alt}
                 className={`f${i}`}
-                style={{ bottom: `${i * 18.73}%`, animationName: `settle, ${['none', 'lift1', 'lift2', 'lift3'][i]}`, animationDelay: `${i * 0.12}s, 1.2s` }}
-                eager
+                style={{ bottom: `${i * 18.73}%` }}
               />
             ))}
             {FLOORS.map((floor, i) => (
