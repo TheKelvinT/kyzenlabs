@@ -3,26 +3,11 @@ import { SERVICE_GROUPS } from '@/lib/services'
 import { Drawing } from './drawing'
 
 /** The first thing every visitor reads, on all three home pages. */
-export const HEADLINE = 'Be the business your competitors have to catch up with.'
-
-const PROMISES = [
-  'No account manager passing messages along',
-  'A fixed price for the first stage, in writing',
-  'You own the code and the data',
-]
-
-export function Promises() {
+export function Headline() {
   return (
-    <ul className="promises">
-      {PROMISES.map((promise) => (
-        <li key={promise}>
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.2" />
-          </svg>
-          {promise}
-        </li>
-      ))}
-    </ul>
+    <h1>
+      We build software that <em>leaves your competitors behind.</em>
+    </h1>
   )
 }
 

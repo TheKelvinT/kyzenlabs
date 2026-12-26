@@ -1,6 +1,6 @@
 import { Drawing, type DrawingName } from './drawing'
 import { QuoteForm } from './quote-form'
-import { HEADLINE, NotAnAgency, Promises, ServiceSchedule, WhatHappensNext } from './sections'
+import { Headline, NotAnAgency, ServiceSchedule, WhatHappensNext } from './sections'
 import { Shell } from './shell'
 import type { Currency } from '@/lib/quote'
 import { EMAIL } from '@/lib/site'
@@ -22,10 +22,10 @@ export function CountryPage(content: CountryContent) {
       <section className="page-head">
         <div className="w">
           <div className="text">
-            <h1>{HEADLINE}</h1>
+            <Headline />
             <p className="lead">
-              We build the websites, systems and AI that help {content.people} companies win more customers and waste
-              fewer hours. You work directly with the senior engineers who build it.
+              Websites, business systems and AI automation for {content.people} companies, made by the senior engineers
+              you talk to.
             </p>
             <div className="actions">
               <a className="btn" href="#quote">
@@ -35,7 +35,6 @@ export function CountryPage(content: CountryContent) {
                 Contact us
               </a>
             </div>
-            <Promises />
           </div>
           <Drawing name={content.drawing} alt={content.alt} eager />
         </div>

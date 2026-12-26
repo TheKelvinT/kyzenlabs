@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Drawing, type DrawingName } from '@/components/drawing'
 import { Questions } from '@/components/questions'
-import { HEADLINE, NotAnAgency, Promises, QuoteCall, ServiceSchedule } from '@/components/sections'
+import { Headline, NotAnAgency, QuoteCall, ServiceSchedule } from '@/components/sections'
 import { Shell } from '@/components/shell'
 import { homeLanguages } from '@/lib/site'
 
@@ -102,10 +102,9 @@ export default function Home() {
       <section className="hero">
         <div className="w">
           <div className="text">
-            <h1>{HEADLINE}</h1>
+            <Headline />
             <p className="lead">
-              We build the websites, systems and AI that help you win more customers and waste fewer hours. You work
-              directly with the senior engineers who build it.
+              Websites, business systems and AI automation, made by the senior engineers you talk to.
             </p>
             <div className="actions">
               <Link className="btn" href="/contact">
@@ -115,7 +114,6 @@ export default function Home() {
                 See what changes for you
               </Link>
             </div>
-            <Promises />
           </div>
           <div className="floors">
             <span className="rod" style={{ left: '1.8%' }} />
